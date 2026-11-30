@@ -51,9 +51,13 @@ still wins, so you can switch over and then delete the secret.
 1. **In the Claude Console** (once): **Settings → Workload identity → Connect workload → GitHub Actions**. The
    wizard registers GitHub as an issuer (`https://token.actions.githubusercontent.com`, discovery mode), creates a
    service account and a federation rule:
-   - **Subject prefix:** `repo:<owner>/<repo>:` for one repository. Several repositories can share a rule with a
-     common prefix, for example `repo:<owner>/test-` for test clients. Leave the event part open: ingestion runs
-     on pull requests (`…:pull_request`), not only on `main`.
+   - **Subject prefix:** an exact match unless it **ends with `*`**, which makes it a prefix match. GitHub's
+     subject now carries the owner's and repository's numeric ids:
+     `repo:<owner>@<owner id>/<repo>@<repo id>:pull_request`. So for every repository whose name starts with
+     `test-`: `repo:<owner>@<owner id>/test-*`; for one repository: `repo:<owner>@<owner id>/<repo>@<repo id>:*`.
+     Leave the event part open: ingestion runs on pull requests (`…:pull_request`), document fill on
+     `…:workflow_dispatch`-style subjects, not only on `main`. The owner id is in any failed attempt's
+     Authentication event (`repository_owner_id`), or at `https://api.github.com/users/<owner>`.
    - **Audience:** `https://api.anthropic.com`. **Claims:** `repository_owner` = `<owner>`.
    - **Allowed events:** not "only push": ingestion runs on `pull_request` and document fill on `workflow_dispatch`.
      Use the advanced match with the subject prefix above, which allows any event for those repositories (GitHub
@@ -77,7 +81,7 @@ still wins, so you can switch over and then delete the secret.
 3. **The workflows** `ingest.yml` and `docs.yml` need `id-token: write` (client repositories made from engine 0.32.0
    on have it; older ones need that line added once, since the upgrade PR can't change workflow files).
 4. Run an ingestion. If Anthropic refuses the exchange, the report says so; the Console's **Authentication
-   history** tab gives the reason (most often a subject prefix that doesn't match). Then delete the
+   history** tab gives the reason (most often `match_subject_prefix`: a prefix without the trailing `*`, or without the `@<id>` parts). Then delete the
    `ANTHROPIC_API_KEY` secret and revoke the key.
 
 The repository variables are read by the engine's workflows only to request that token. A job with `id-token: write`
