@@ -233,6 +233,16 @@ def test_secrets_are_not_expanded():
     assert collect.expand("${DRATA_API_KEY}") == "${DRATA_API_KEY}"
 
 
+def test_aws_region_is_expanded(monkeypatch):
+    # The AWS sign-in step exports the region; ${AWS_REGION} in collectors.yaml must resolve.
+    monkeypatch.setenv("AWS_REGION", "us-west-2")
+    monkeypatch.setenv("AWS_DEFAULT_REGION", "us-west-2")
+    monkeypatch.setenv("AWS_SECRET_ACCESS_KEY", "secret")
+    assert collect.expand({"region": "${AWS_REGION}", "r2": "${AWS_DEFAULT_REGION}",
+                           "k": "${AWS_SECRET_ACCESS_KEY}"}) == \
+        {"region": "us-west-2", "r2": "us-west-2", "k": "${AWS_SECRET_ACCESS_KEY}"}
+
+
 def test_empty_drata_base_variable_uses_default():
     """Actions passes an unset repository variable as an empty string."""
     seen = []
