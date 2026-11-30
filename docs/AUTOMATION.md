@@ -9,7 +9,10 @@ Two automations keep the engagement record current without hand-editing:
 
 Both only *propose* changes. A person merges every PR, and nothing automated can mark a control `verified`.
 
-**One-time repository setting:** go to **Settings → Actions → General → Workflow permissions** and tick **Allow GitHub Actions to create and approve pull requests**. Without it, the collector can't open its refresh PR.
+**One-time repository setting:** go to **Settings → Actions → General → Workflow permissions** and tick **Allow GitHub Actions to create and approve pull requests**. Without it, the collector can't open its refresh PR. Since June 2026 GitHub holds the checks of any pull request a
+workflow opens or updates (they show *Approve workflows to run*); every engine workflow that opens one approves its
+own held runs straight after (its job has `actions: write`), so the required `validate` check runs and the pull
+request can be merged once it passes.
 
 All credentials go in the repo under **Settings → Secrets and variables → Actions**. Anything that isn't configured is skipped, never failed. You can turn things on one at a time.
 

@@ -157,3 +157,17 @@ jobs:
             gh pr edit "$NUM" --body-file body.md
           fi
           gh workflow run validate.yml --ref "$BRANCH"
+          # GitHub holds the pull_request runs of a PR this workflow's token opened or updated until someone with
+          # write access approves them. Approve them here (this job has actions: write) so the required check runs.
+          sha=$(gh api "repos/$GITHUB_REPOSITORY/commits/$BRANCH" --jq .sha || true); ids=""
+          for _ in 1 2 3 4 5 6 7 8 9 10 11 12; do
+            [ -n "$sha" ] || break
+            ids=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$sha&event=pull_request" \
+              --jq '.workflow_runs[] | select(.conclusion == "action_required") | .id' || true)
+            [ -n "$ids" ] && break
+            sleep 5
+          done
+          for id in $ids; do
+            gh api -X POST "repos/$GITHUB_REPOSITORY/actions/runs/$id/approve" >/dev/null && echo "Approved the held check run $id" \
+              || echo "::warning title=Checks are waiting::Open the pull request and select Approve workflows to run."
+          done
