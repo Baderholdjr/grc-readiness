@@ -1,6 +1,6 @@
 # (Example Client) — readiness for ISO 42001
 
-As of 2026-11-30. What has been done, what is coming up, and what we need from you.
+As of 2026-12-01. What has been done, what is coming up, and what we need from you.
 
 ## Where things stand
 
@@ -24,11 +24,11 @@ As of 2026-11-30. What has been done, what is coming up, and what we need from y
 
 ## What we need from you
 
-77 open item(s) across 6 owner(s), 4 overdue.
+77 open item(s) across 6 owner(s), 6 overdue.
 
 ### Head of Platform — 21 item(s)
 
-- **Gap GAP-06** Control codification — due 2026-11-30
+- **Gap GAP-06** Control codification — due 2026-11-30 **(overdue)**
   - Some human-review and engineering practices operate in code/process but are not fully reflected in policy text.
 - **Requirement 8.1** Operational planning and control
   - Documented: an approved AI System Lifecycle Procedure (DOC-LIFECYCLE) — we will draft it with you.
@@ -141,7 +141,7 @@ As of 2026-11-30. What has been done, what is coming up, and what we need from y
 
 ### Legal — 9 item(s)
 
-- **Gap GAP-07** Regulatory mapping — due 2026-11-30
+- **Gap GAP-07** Regulatory mapping — due 2026-11-30 **(overdue)**
   - Formal per-market AI regulatory/contractual mapping has not yet been performed.
 - **Gap GAP-12** Concern reporting — due 2026-12-11
   - No internal or external channel for reporting AI concerns or adverse impacts.
