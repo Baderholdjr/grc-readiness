@@ -139,7 +139,7 @@ Create a **secret** `DRATA_API_KEY` (a read-only API key from Drata). For a non-
      "s3:GetEncryptionConfiguration", "s3:GetBucketVersioning", "s3:GetBucketPublicAccessBlock",
      "logs:DescribeLogGroups"]}]}
    ```
-4. Add **variables** `AWS_ROLE_ARN` and optionally `AWS_REGION`.
+4. Add **variables** `AWS_ROLE_ARN` and optionally `AWS_REGION` (default `us-east-1`). In `collectors.yaml`, write `region: "${AWS_REGION}"` to use it.
 
 ### Azure (OIDC)
 
