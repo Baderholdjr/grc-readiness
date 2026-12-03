@@ -25,7 +25,8 @@ HEADER = ("# MACHINE-OWNED: written by `python -m grc collect`. Do not edit by h
 ICON = {PASS: "✅", FAIL: "❌", ERROR: "⚠️", SKIPPED: "⏭️"}
 
 
-ALLOWED_VARS = {"GITHUB_REPOSITORY", "GITHUB_REPOSITORY_OWNER"}
+# Non-secret names only. AWS_REGION / AWS_DEFAULT_REGION are set by the workflow's AWS sign-in step.
+ALLOWED_VARS = {"GITHUB_REPOSITORY", "GITHUB_REPOSITORY_OWNER", "AWS_REGION", "AWS_DEFAULT_REGION"}
 
 
 def expand(value):
