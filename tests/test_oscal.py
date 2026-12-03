@@ -1,6 +1,7 @@
 """OSCAL: every export is valid against NIST's OSCAL 1.2.3 schema, ids are stable and unique, nothing in the
 export claims more than the record shows, and a catalog and baseline import into a working framework."""
 import contextlib
+import datetime as dt
 import io
 import json
 from pathlib import Path
@@ -13,6 +14,8 @@ from grc.cli import main
 from grc.model import ENGINE, load
 
 FIX = Path(__file__).parent / "fixtures" / "oscal"
+# The sample record's evidence ages; pin the day so these tests don't start failing on a calendar date.
+SAMPLE_DAY = dt.date(2026, 11, 30)
 FRAMEWORKS = [("iso42001", None), ("iso27001", None), ("soc2", None), ("hipaa", "covered_entity"),
               ("txramp", "core,level_2"), ("gdpr", "controller"), ("fedramp20x", "class_b"), ("cbpr", "cbpr,prp")]
 
@@ -43,7 +46,7 @@ def test_every_framework_exports_valid_oscal(tmp_path, fw, cats):
 
 
 def test_sample_record_exports_and_is_stable(tmp_path):
-    m = load(ENGINE.parent.parent / "engagement")
+    m = load(ENGINE.parent.parent / "engagement", today=SAMPLE_DAY)
     a, b = tmp_path / "a", tmp_path / "b"
     oscal.export(m, a)
     oscal.export(m, b)
@@ -143,7 +146,7 @@ def test_ready_requirement_is_satisfied_and_points_at_its_evidence(tmp_path):
 
 
 def test_open_gaps_become_poam_items(tmp_path):
-    m = load(ENGINE.parent.parent / "engagement")
+    m = load(ENGINE.parent.parent / "engagement", today=SAMPLE_DAY)
     oscal.export(m, tmp_path)
     poam = json.loads((tmp_path / "poam.json").read_text())["plan-of-action-and-milestones"]
     open_gaps = [g for g in m.gaps if isinstance(g, dict) and g.get("status") in ("open", "in_progress") and m.gap_in_scope(g)]
