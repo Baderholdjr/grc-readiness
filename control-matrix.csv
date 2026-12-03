@@ -46,7 +46,7 @@ A.6.2.2,AI system requirements and specification,Annex A,Head of Platform,not_st
 A.6.2.3,Documentation of AI system design and development,Annex A,Head of Platform,not_started,claimed,not_started,not_started,Unverified claim,,
 A.6.2.4,AI system verification and validation,Annex A,Head of Platform,claimed,verified,verified,partial,In progress,GAP-06,EV-009;EV-010;EV-011;EV-022
 A.6.2.5,AI system deployment,Annex A,Head of Platform,claimed,verified,verified,not_started,In progress,GAP-06,EV-009;EV-011
-A.6.2.6,AI system operation and monitoring,Annex A,Head of Platform,not_started,verified,partial,not_started,In progress,,EV-012
+A.6.2.6,AI system operation and monitoring,Annex A,Head of Platform,not_started,partial,partial,not_started,In progress,,EV-012
 A.6.2.7,AI system technical documentation,Annex A,Head of Platform,not_started,not_started,not_started,not_started,Not started,,
 A.6.2.8,AI system recording of event logs,Annex A,Head of Platform,not_started,verified,partial,not_started,In progress,,EV-019
 A.7.2,Data for development and enhancement of AI system,Annex A,Security & Compliance,partial,not_started,not_started,not_started,In progress,GAP-04,EV-017

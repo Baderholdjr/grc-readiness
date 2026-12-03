@@ -3,7 +3,7 @@
 
 <!-- Published automatically from the main branch. Do not edit this branch. -->
 
-**As of 2026-12-02.** Rebuilt automatically after every change to `main` and once a day. Use the branch history to see any earlier day; for a frozen copy to share with an auditor, publish a Release.
+**As of 2026-12-03.** Rebuilt automatically after every change to `main` and once a day. Use the branch history to see any earlier day; for a frozen copy to share with an auditor, publish a Release.
 
 | Report | What it shows |
 |---|---|
@@ -22,33 +22,40 @@
 
 
 - **Ready:** 0 / 65 applicable requirements
-- **Evidence-test legs verified:** 5.8%
+- **Evidence-test legs verified:** 5.4%
 - **Open gaps:** 12 of 13
 
 
 - **Policies and procedures:** 0 of 17 approved and current
 
-- **Expired evidence:** 1 · **Failing collector checks:** 1
+- **Expired evidence:** 2 · **Failing collector checks:** 1
 - **Budget:** 18 / 200 hours
 
 | Test | ✅ Verified | 🟡 Partial | ❔ Claimed | ⬜ Not started |
 |---|---|---|---|---|
 | Documented | 2 | 13 | 9 | 41 |
-| Implemented | 8 | 11 | 7 | 39 |
+| Implemented | 7 | 12 | 7 | 39 |
 | Evidence exists | 5 | 3 | 0 | 57 |
 | Tested | 0 | 1 | 0 | 64 |
 
-**Validation:** 0 errors · 16 warnings · 16 unverified claims
+**Validation:** 1 errors · 17 warnings · 16 unverified claims
 
-<details><summary>Warnings (16)</summary>
+<details><summary>Errors (1)</summary>
+
+- `E007` A.6.2.6.implemented is 'verified' but all cited evidence has expired. — `engagement/controls/A.6.2.6.yaml`
+
+</details>
+
+<details><summary>Warnings (17)</summary>
 
 - `W101` A.6.2.4.implemented: EV-010 expires 2026-12-27. — `engagement/controls/A.6.2.4.yaml`
 - `W101` A.6.2.4.evidenced: EV-010 expires 2026-12-27. — `engagement/controls/A.6.2.4.yaml`
 - `W102` A.6.2.4 operates in practice but is not codified in an approved document. — `engagement/controls/A.6.2.4.yaml`
 - `W102` A.6.2.5 operates in practice but is not codified in an approved document. — `engagement/controls/A.6.2.5.yaml`
-- `W101` A.6.2.6.implemented: EV-012 expires 2026-12-02. — `engagement/controls/A.6.2.6.yaml`
-- `W102` A.6.2.6 operates in practice but is not codified in an approved document. — `engagement/controls/A.6.2.6.yaml`
+- `W101` A.6.2.8.implemented: EV-019 expires 2027-01-02. — `engagement/controls/A.6.2.8.yaml`
 - `W102` A.6.2.8 operates in practice but is not codified in an approved document. — `engagement/controls/A.6.2.8.yaml`
+- `W101` A.7.5.implemented: EV-018 expires 2027-01-02. — `engagement/controls/A.7.5.yaml`
+- `W101` A.7.5.evidenced: EV-018 expires 2027-01-02. — `engagement/controls/A.7.5.yaml`
 - `W102` A.7.5 operates in practice but is not codified in an approved document. — `engagement/controls/A.7.5.yaml`
 - `W104` GAP-01 is past due (2026-11-20). — `engagement/gaps.yaml`
 - `W104` GAP-04 is past due (2026-11-25). — `engagement/gaps.yaml`

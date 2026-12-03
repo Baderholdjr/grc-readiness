@@ -54,14 +54,14 @@
 - **Evidence exists** — Can (Example Client) produce records showing execution?
 - **Tested** — Does sampling/interview evidence support consistent operation?
 
-### Readiness snapshot (as of 2026-12-02)
+### Readiness snapshot (as of 2026-12-03)
 
-0 of 65 applicable requirements pass all four tests; 12 gaps open; 5.8% of evidence-test legs verified.
+0 of 65 applicable requirements pass all four tests; 12 gaps open; 5.4% of evidence-test legs verified.
 
 | Test | Verified | Partial | Claimed | Not started |
 |---|---|---|---|---|
 | Documented | 2 | 13 | 9 | 41 |
-| Implemented | 8 | 11 | 7 | 39 |
+| Implemented | 7 | 12 | 7 | 39 |
 | Evidence exists | 5 | 3 | 0 | 57 |
 | Tested | 0 | 1 | 0 | 64 |
 

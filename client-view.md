@@ -1,13 +1,13 @@
 # (Example Client) — readiness for ISO 42001
 
-As of 2026-12-02. What has been done, what is coming up, and what we need from you.
+As of 2026-12-03. What has been done, what is coming up, and what we need from you.
 
 ## Where things stand
 
 | | |
 |---|---|
 | Requirements fully ready | 0 of 65 (0%) |
-| Evidence checks complete | 5.8% |
+| Evidence checks complete | 5.4% |
 | Open gaps | 12 |
 | Policies and procedures approved | 0 of 17 |
 | AI systems with an approved impact assessment | 0 of 0 |
@@ -70,6 +70,7 @@ As of 2026-12-02. What has been done, what is coming up, and what we need from y
   - Documented: an approved AI System Lifecycle Procedure (DOC-LIFECYCLE) — we will draft it with you.
 - **Requirement A.6.2.6** AI system operation and monitoring
   - Documented: an approved AI System Lifecycle Procedure (DOC-LIFECYCLE) — we will draft it with you.
+  - In use: what you've shown us is being reviewed — no action needed for now.
   - Records: some received; share the rest (Monitoring dashboards, Runbooks).
 - **Requirement A.6.2.7** AI system technical documentation
   - Documented: an approved AI System Lifecycle Procedure (DOC-LIFECYCLE) — we will draft it with you.

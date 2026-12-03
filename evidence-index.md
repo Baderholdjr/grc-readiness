@@ -16,7 +16,7 @@ Each row is a pointer to an artifact held in the client's systems. `Supports` li
 | EV-009 | CI model release and evidence gate (workflow config) | config | git://client-platform/ml-release/.ci/release-gate.yml@main | 2026-10-05 | 2027-01-03 | yes |  | 8.1·I, A.6.1.3·I, A.6.2.4·I, A.6.2.5·I |
 | EV-010 | Gated evaluation results - last 3 production releases | record | ci://ml-release/release-gate/runs?branch=main&last=3 | 2026-09-28 | 2026-12-27 | yes |  | A.6.2.4·I, A.6.2.4·E |
 | EV-011 | PR approval records for Q3 model promotions | record | github://pulls?label=model-promotion&merged=2026-07-01..2026-09-30 | 2026-10-01 | 2027-01-29 | yes |  | A.6.2.4·E, A.6.2.5·I, A.6.2.5·E |
-| EV-012 | Production telemetry dashboard (model drift and error rates) | screenshot | grafana://dashboards/ai-prod-overview (captured 2026-10-03) | 2026-10-03 | 2026-12-02 | yes |  | 9.1·I, A.6.2.6·I, A.6.2.6·E |
+| EV-012 | Production telemetry dashboard (model drift and error rates) | screenshot | grafana://dashboards/ai-prod-overview (captured 2026-10-03) | 2026-10-03 | 2026-12-02 | **EXPIRED** |  | 9.1·I, A.6.2.6·I, A.6.2.6·E |
 | EV-013 | Incident management and corrective action procedure (SOC 2) | document | sharepoint://policies/Incident-Management-v4.pdf | 2026-10-02 | 2027-10-02 | yes | CISO | 10.2·D, A.8.4·D |
 | EV-014 | Incident tickets sample, Q3 2026 (includes 1 AI-related) | record | jira://INC?created=2026-07-01..2026-09-30 | 2026-10-02 | 2027-01-30 | yes |  | 10.2·I, A.8.4·I |
 | EV-015 | Vendor management procedure (SOC 2) | document | sharepoint://policies/Vendor-Management-v2.pdf | 2026-10-02 | 2027-10-02 | yes | CISO | A.10.3·D |
