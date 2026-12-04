@@ -15,6 +15,12 @@ id: txramp-aq-2
 title: TX-RAMP Assessment Questionnaire
 publisher: Texas Department of Information Resources
 form: true
+cite:   # the grey note beside our topic labels (grc/sources.py)
+  wording: ours
+  document: "TX-RAMP Assessment Questionnaire (Vendor Guide v2.0)"
+  refs:
+    - {match: '^(GEN-NOTES|DOC-.+)$', as: 'portal field without an id'}
+    - {match: '^(.+)$', as: '{1}'}
 tested_versions: ["2.0"]
 sections:
   GEN: General

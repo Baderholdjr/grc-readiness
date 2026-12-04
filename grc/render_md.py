@@ -69,6 +69,8 @@ def control_matrix(model: Engagement, out: Path):
           f"As of **{m['as_of']}**: {m['requirements_ready']}/{m['requirements_applicable']} applicable requirements ready · "
           f"{m['legs_verified_pct']}% of evidence-test legs verified · {m['gaps_open']} open gaps.\n\n",
           "Legend: ✅ verified · 🟡 partial · ❔ client claim, not yet evidenced · ⬜ not started\n\n"]
+    if model.wording_line():
+        md.append(model.wording_line() + "\n\n")
     for grp in model.catalog["groups"]:
         grows = [row for row, r in zip(rows, reqs) if r["group"] == grp["id"]]
         if grows:
@@ -84,7 +86,8 @@ def soa(model: Engagement, out: Path):
     rows = applicability_rows(model)
     title = model.term("applicability_title")
     md = [f"# {model.client} — {title} (draft)\n", GEN, model.fmt(model.term("applicability_intro")),
-          f" Approval of the {title} is recorded by merging the PR that changes it.\n\n", _table(applicability_headers(model), rows)]
+          f" Approval of the {title} is recorded by merging the PR that changes it.\n\n",
+          (model.wording_line() + "\n\n") if model.wording_line() else "", _table(applicability_headers(model), rows)]
     (out / "soa.md").write_text("".join(md), encoding="utf-8")
     _write_csv(out / "soa.csv", applicability_headers(model), rows)
 

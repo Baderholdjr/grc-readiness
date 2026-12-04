@@ -10,6 +10,11 @@
 #               the client's reviewer approves every answer before it leaves).
 id: hecvat-4
 title: HECVAT 4
+cite:   # the grey note beside our topic labels (grc/sources.py); the question text itself is read from the client's copy
+  wording: ours
+  document: "HECVAT 4"
+  refs:
+    - {match: '^(.+)$', as: '{1}'}
 publisher: EDUCAUSE
 tested_versions: ["4.1.4"]
 version_cell: {sheet: Auto Responses, cell: A36}

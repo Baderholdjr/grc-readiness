@@ -46,14 +46,16 @@ HEAD = {
 }
 META = {
  "cbpr": dict(id="cbpr-intake-2025", title="Global CBPR intake questionnaire",
-              version="2025-09"),
- "prp": dict(id="prp-intake", title="Global PRP intake questionnaire", version="18 requirements"),
+              version="2025-09",
+              cite="""cite: {wording: ours, document: "Global CBPR intake questionnaire (2025)", refs: [{match: '^PR(\\d+)$', as: 'question {1}'}]}"""),
+ "prp": dict(id="prp-intake", title="Global PRP intake questionnaire", version="18 requirements",
+             cite="""cite: {wording: ours, document: "Global PRP intake questionnaire", refs: [{match: '^PRP(\\d+)$', as: 'question {1}'}]}"""),
 }
 for catg, head in HEAD.items():
     reqs = [r for r in cat["requirements"] if r["category"] == catg]
     m = META[catg]
     lines = [head, f"id: {m['id']}", f"title: {m['title']}", "publisher: Global CBPR Forum",
-             "delivered_to: the Accountability Agent", "form: true", "maps_from_id: cbpr",
+             "delivered_to: the Accountability Agent", "form: true", m["cite"], "maps_from_id: cbpr",
              f'tested_versions: ["{m["version"]}"]', "sections:"]
     used = list(dict.fromkeys(r["group"] for r in reqs))
     lines += [f"  {g}: {yaml.safe_dump(groups[g], default_style='\"').strip()}" for g in used]

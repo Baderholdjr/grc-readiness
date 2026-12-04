@@ -307,6 +307,22 @@ class Engagement:
         base = KIND_DEFAULTS.get(k, {"label": k.title() or "Requirement", "mandatory": False})
         return {**base, **((self.catalog.get("kinds") or {}).get(k) or {})}
 
+    def source(self, req_id: str) -> dict | None:
+        """Where a requirement's wording comes from (grc/sources.py): {"label", "document", "ref", "text", ...}."""
+        from . import sources
+        return sources.cite((self.catalog.get("framework") or {}).get("cite"), req_id)
+
+    def source_note(self, req_id: str) -> str:
+        """The grey note's text, e.g. 'our wording · ISO/IEC 27001:2022, Annex A 5.17', or ''."""
+        s = self.source(req_id)
+        return s["text"] if s else ""
+
+    def wording_line(self, noun: str = "Requirement titles") -> str:
+        """A report's one sentence on where its titles' wording comes from (grc/sources.py)."""
+        from . import sources
+        fw = self.catalog.get("framework") or {}
+        return sources.wording_line(fw.get("cite"), str(fw.get("name") or ""), noun)
+
     def kind_label(self, req: dict) -> str:
         """Short label for a requirement's kind in tables: 'Clause', 'Annex A', a SOC 2 category, or, when a
         catalog declares several kinds (HIPAA: Standard, Required, Addressable), the kind itself."""

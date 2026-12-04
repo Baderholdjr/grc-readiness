@@ -125,7 +125,7 @@ async function save(body, msg, button) {
 function requirement(x) {
   const dots = h("span", { class: "legdots", "aria-label": Object.entries(LEGS).map(([k, n]) => `${n}: ${STATUS[x.legs[k].status] || x.legs[k].status}`).join(", ") },
     Object.keys(LEGS).map((k) => h("span", { class: `dot ${x.legs[k].status}`, title: `${LEGS[k]}: ${STATUS[x.legs[k].status] || x.legs[k].status}` })));
-  const d = h("details", { class: "req" }, h("summary", {}, h("span", { class: "rid" }, x.id), h("span", { class: "rt" }, x.title || ""),
+  const d = h("details", { class: "req" }, h("summary", {}, h("span", { class: "rid" }, x.id), h("span", { class: "rt" }, x.title || "", x.source ? h("small", { class: "source" }, ` (${x.source})`) : null),
     h("span", { class: "muted" }, x.owner || "no owner"), dots));
   d.addEventListener("toggle", () => { if (d.open && d.children.length === 1) d.append(editor(x)); }, { once: false });
   return d;

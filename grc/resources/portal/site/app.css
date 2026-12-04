@@ -178,6 +178,8 @@ select, input[type="url"], textarea { font: inherit; color: var(--ink); backgrou
 .reqs li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; padding: 8px 0; border-bottom: 1px dashed var(--rule); }
 .reqs li:last-child { border-bottom: 0; }
 .tech { grid-column: 1 / -1; color: var(--muted); font-size: 13px; }
+.source { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
+.reqs .source { grid-column: 1 / -1; margin: 0; }
 .req-side { display: inline-flex; gap: 10px; align-items: center; justify-content: flex-end; flex-wrap: wrap; }
 .change-btn { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border: 1px solid var(--pine); border-radius: 8px; color: var(--pine); font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap; }
 .change-btn:hover, .change-btn:focus-visible { background: var(--pine-soft); }

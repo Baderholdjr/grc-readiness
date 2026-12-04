@@ -269,9 +269,45 @@ The cited item must be evidence **for the mapped requirement** in the other reco
 
 A requirement request that a reviewed equivalent mapping ties to an open request in the main framework appears **once**, on the main framework's tab, marked "Also counts toward ISO 27001 7.5". One answer serves both.
 
+## Whose words, and where the official text is
+
+Licensed standards (ISO, AICPA's SOC 2 criteria, the Global CBPR Forum's requirements, EDUCAUSE's HECVAT) are never shown in their own words. The engine shows our wording, so a reader still has to find the official item. Every requirement and every questionnaire topic therefore carries a short grey note naming the wording and the item:
+
+| Framework | Wording | Example note |
+|---|---|---|
+| ISO 27001, ISO 42001 | our wording | *our wording · ISO/IEC 27001:2022, Annex A 5.17* |
+| SOC 2 | our wording | *our wording · AICPA Trust Services Criteria (2017), CC6.1* |
+| Global CBPR | our wording | *our wording · Global CBPR Program Requirements (2025), requirement 6* |
+| GDPR, HIPAA | our plain-language summary | *our plain-language summary · 45 CFR § 164.308(a)(1)(ii)(A)* |
+| FedRAMP 20x | official text | *official text · FedRAMP Consolidated Rules 2026, KSI-IAM-APM* |
+| TX-RAMP | official text (NIST) | *official text · NIST SP 800-53 Rev. 5, AC-2(3)* |
+
+Where it appears:
+- **Client site:** under each requirement's title, on the request page, the progress list and the change page.
+- **Consultant workspace:** beside each requirement's title, read from its control file.
+- **Answer sheets:** a Source column (for example *question 6*), and a line saying the topics are our wording.
+- **Reports:** one line under the control matrix, Statement of Applicability and auditor package tables.
+- **Control files:** the header, for example `# Intent (our wording · ISO/IEC 27001:2022, clause 4.1): ...`. Records created before engine 0.35.0 keep their old `# Intent (paraphrased)` line until the file is re-created.
+
+The note says **where**, never **how closely**. Whether our words are a fair reading of a requirement is for the reader to judge against the official text, so no note says "matches", "simplified" or the like.
+
+A catalog declares its source once, in `framework.cite` (a questionnaire definition in `cite`):
+
+```yaml
+framework:
+  cite:
+    wording: ours                 # ours | summary | official
+    document: "ISO/IEC 27001:2022"
+    refs:                         # first match wins; {1} is the pattern's first group
+      - {match: '^A\.(.+)$', as: 'Annex A {1}'}
+      - {match: '^(.+)$', as: 'clause {1}'}
+```
+
+A rule can name its own `document` when a catalog draws on two publications (Global CBPR and PRP). A catalog with no `cite` shows no note.
+
 ## Adding another framework
 
-1. Add `frameworks/<id>/catalog.yaml` (requirements, paraphrased; optional `kinds:` and `categories:`) and `playbook.yaml`:
+1. Add `frameworks/<id>/catalog.yaml` (requirements, paraphrased; optional `kinds:` and `categories:`; `framework.cite` for the grey source note, see above) and `playbook.yaml`:
    - phases and readiness criteria
    - document library with templates in `frameworks/<id>/documents/`
    - management review inputs

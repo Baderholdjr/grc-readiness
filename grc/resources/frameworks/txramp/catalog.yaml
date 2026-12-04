@@ -17,6 +17,11 @@ framework:
   short_name: TX-RAMP
   management_system: Security program for the TX-RAMP scoped cloud service
   source: https://dir.texas.gov/information-security/texas-risk-and-authorization-management-program-tx-ramp
+  cite:   # the grey note beside official NIST text (grc/sources.py)
+    wording: official
+    document: "NIST SP 800-53 Rev. 5"
+    refs:
+      - {match: '^(.+)$', as: '{1}'}
 kinds:
   control:
     label: Security control

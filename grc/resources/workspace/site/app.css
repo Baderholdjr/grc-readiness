@@ -51,6 +51,7 @@ textarea { width: 100%; min-height: 110px; resize: vertical; }
 .req > summary::-webkit-details-marker { display: none; }
 .req .rid { font-weight: 700; min-width: 70px; }
 .req .rt { flex: 1 1 240px; }
+.req .rt .source { color: var(--muted); font-weight: 400; }
 .legdots { display: flex; gap: 4px; }
 .dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--muted); display: inline-block; }
 .dot.claimed { background: var(--warn-soft); border-color: var(--warn); }

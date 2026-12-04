@@ -281,6 +281,7 @@ function request(key) {
   const left = h("div", {},
     h("p", { class: "ref" }, `${r.kind} ${r.ref}${S.data.frameworks.length > 1 ? " · " + r.fwName : ""}`),
     h("h1", {}, r.title || `${r.kind} ${r.ref}`),
+    sourceNote(r.source),
     h("p", { class: "facts" },
       h("span", {}, "Owner ", h("b", {}, r.owner)),
       r.due ? h("span", { class: r.overdue ? "due-late" : "" }, r.overdue ? `Overdue since ${fmt(r.due, true)}` : `Due ${fmt(r.due, true)}`) : h("span", {}, "No due date yet"),
@@ -397,6 +398,7 @@ function progress() {
           h("span", {}, showTech ? `${q.id} ` : "", q.edit ? h("a", { href: `#/req/${encodeURIComponent(q.key)}` }, q.title) : q.title),
           h("span", { class: "req-side" }, h("span", { class: q.state === "Ready" ? "pill ok" : "pill" }, q.plain),
             q.edit ? h("a", { class: "change-btn", href: `#/req/${encodeURIComponent(q.key)}`, "aria-label": `Propose a change to ${q.title}` }, "Propose a change") : null),
+          sourceNote(q.source, "span"),
           showTech ? h("span", { class: "tech" }, `${q.kind_label || q.kind} · state: ${q.state} · ` +
             Object.entries(q.legs).map(([k, v]) => `${LEG_NAMES[k]}: ${v}`).join("; ")) : null)))));
     })));
@@ -449,6 +451,12 @@ function sentBox(title) {
     h("p", {}, "Your engagement team will review it. The record changes only when they accept it."));
 }
 
+// Where the wording comes from: licensed standards are shown in our words, so the note names the official item
+// to look up, e.g. "(our wording · ISO/IEC 27001:2022, Annex A 5.17)". It says where, never how closely.
+function sourceNote(text, tag = "p") {
+  return text ? h(tag, { class: "source", title: "Where this wording comes from" }, `(${text})`) : null;
+}
+
 function requirementPage(key) {
   const q = findReq(key);
   const back = h("a", { class: "back", href: "#/progress" }, "Back to progress");
@@ -457,6 +465,7 @@ function requirementPage(key) {
   const left = h("div", {},
     h("p", { class: "ref" }, `Requirement ${q.id}${S.data.frameworks.length > 1 ? " · " + q.fwName : ""}`),
     h("h1", {}, q.title),
+    sourceNote(q.source),
     h("p", { class: "facts" }, h("span", {}, "Status ", h("b", {}, q.plain))),
     pend ? h("div", { class: "status-box sent" }, h("b", {}, `Change sent on ${fmt(pend.at, true)}`), h("p", {}, "Waiting for your engagement team's review.")) : null,
     q.edit.shared ? h("div", { class: "block" }, h("h3", {}, "How it's done today, according to the record"),

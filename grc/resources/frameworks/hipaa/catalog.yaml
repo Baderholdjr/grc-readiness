@@ -28,6 +28,11 @@ framework:
   short_name: HIPAA
   management_system: Security program for electronic protected health information (ePHI)
   source: https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164
+  cite:   # the grey note beside our summary (grc/sources.py)
+    wording: summary
+    document: ""
+    refs:
+      - {match: '^(\d.+)$', as: '45 CFR § {1}'}
 
 kinds:
   standard:    {label: "Standard", short: "Standard", mandatory: true}

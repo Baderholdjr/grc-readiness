@@ -440,6 +440,8 @@ What the GRC Readiness Engine does, feature by feature. Each section starts in p
 
 > **In plain terms:** Eight frameworks are built in: ISO 42001 (AI), ISO 27001 (information security), SOC 2, HIPAA, TX-RAMP, GDPR, FedRAMP 20x and Global CBPR. A client working towards more than one gets one workspace with a record per framework, and sees each on the client site as its own tab. Where one process serves both standards (for example document control), the evidence is collected once and counts for both, but only after a person has signed off that the two requirements really match.
 
+> **Whose words:** licensed standards (ISO, SOC 2, Global CBPR, HECVAT) are shown in our own words. A grey note under each title says so and names the official item to look up, for example *(our wording · ISO/IEC 27001:2022, Annex A 5.17)*. FedRAMP and TX-RAMP (NIST) are quoted, and their note says *official text*. See `docs/FRAMEWORKS.md`.
+
 > **For GRC practitioners:** Each standard keeps its own record:
 > - its own Statement of Applicability, gaps and policies
 > - its own internal audit, management review and auditor package

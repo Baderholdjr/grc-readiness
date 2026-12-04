@@ -15,6 +15,12 @@ framework:
   short_name: ISO 42001
   management_system: AI management system (AIMS)
   source: https://www.iso.org/standard/81230.html
+  cite:   # the grey note beside our wording (grc/sources.py)
+    wording: ours
+    document: "ISO/IEC 42001:2023"
+    refs:
+      - {match: '^A\.(.+)$', as: 'Annex A {1}'}
+      - {match: '^(.+)$', as: 'clause {1}'}
 
 groups:
   - {id: "4",    title: "Context of the organization"}
