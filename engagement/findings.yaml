@@ -2,4 +2,27 @@
 # Ids: NC-001 (grade major/minor), OFI-001 (grade ofi). Mirrored to GitHub Issues.
 # Lifecycle: open -> action_planned -> implemented -> closed (effectiveness reviewed by someone else).
 
-findings: []
+findings:
+  - id: NC-001
+    source: monitoring
+    requirement: "8.1"
+    grade: minor
+    description: >-
+      Changes to the engine repository (Baderholdjr/grc-readiness, main) were not independently reviewed in
+      October 2026: none of the 31 sampled changes was approved by a person other than its author, two were pushed
+      directly when the repository was created, three merged before their checks finished, and 19 had no ticket
+      reference. See program/itgc/ITGC-CHG-2026-10.
+    raised_on: "2026-12-04"
+    raised_by: Baderholdjr
+    owner: Baderholdjr
+    due: "2027-03-31"
+    status: open
+    root_cause: >-
+      One maintainer builds the engine, and GitHub does not let an author approve their own pull request, so no
+      independent approval was possible.
+    correction: >-
+      Since 2026-11-24 the main branch accepts changes only through pull requests whose required checks pass, with
+      no bypass.
+    corrective_action: >-
+      Add a second reviewer and require one approval from someone other than the author before merge. Reference an
+      issue in each pull request.
