@@ -827,8 +827,9 @@ def main(argv=None) -> int:
     qu.add_argument("action", choices=["import", "draft", "fill", "learn", "report", "validate"])
     qu.add_argument("--name", help="questionnaire folder under questionnaires/ (import: required; others: default all)")
     qu.add_argument("--workbook", help="import: the workbook as received")
-    qu.add_argument("--definition", help="import: hecvat-4, txramp-ssp-2 (TX-RAMP Security Plan workbook) or "
-                    "txramp-aq-2 (TX-RAMP portal form); default: recognized from the workbook")
+    qu.add_argument("--definition", help="import: hecvat-4, txramp-ssp-2 (TX-RAMP Security Plan workbook), "
+                    "txramp-aq-2 (TX-RAMP portal form), cbpr-intake-2025 or prp-intake (Global CBPR and PRP intake "
+                    "forms); default: recognized from the workbook")
     qu.add_argument("--requester", help="import: who sent it")
     qu.add_argument("--due", help="import: date the answers are due (YYYY-MM-DD)")
     qu.add_argument("--level", choices=["1", "2"], help="import: TX-RAMP Security Plan level (1 or 2)")

@@ -549,6 +549,7 @@ What the GRC Readiness Engine does, feature by feature. Each section starts in p
 > - **Certifications:** `cbpr` and/or `prp` (W113 until one is chosen).
 > - **Qualifications:** recorded in the control with their justification; the requirement stays in scope. 23 conditional requirements (children's information, direct marketing, disclosures, processors) can be set aside with a reason.
 > - **Dates:** `stage1` is the intake questionnaire submission; `stage2` the certification decision.
+> - **Intake questionnaire:** import it as a questionnaire with definition `cbpr-intake-2025` (or `prp-intake`). Each question is the requirement with the same id: Ready requirements draft **Yes** with their implementation statement, requirements marked not applicable draft **Not applicable** with the reason, and `fill` writes the answer sheet for the Accountability Agent.
 
 > **Under the hood:** start a record with `new-engagement --framework cbpr --categories cbpr,prp`. Catalog, playbook and 16 templates are in `frameworks/cbpr/`; mappings in `mappings/cbpr__gdpr.yaml` and `cbpr__iso27001.yaml`.
 

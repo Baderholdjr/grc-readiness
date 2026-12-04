@@ -9,6 +9,8 @@ Built in:
 | `hecvat-4` | **HECVAT 4** (EDUCAUSE; tested with 4.1.4: 331 questions across the Start Here, Organization, Product, Infrastructure, IT Accessibility, Case-Specific, AI and Privacy tabs) | The workbook the customer sends |
 | `txramp-ssp-2` | **TX-RAMP Security Plan workbook** (Texas DIR, Security Controls Baselines 2.0: 117 Level 1 and 223 Level 2 controls) | The workbook, control by control |
 | `txramp-aq-2` | **TX-RAMP Assessment Questionnaire** (Texas DIR, as described in the Vendor Guide v2.0: 47 general, system and required-document questions) | DIR's SPECTRIM vendor portal: `fill` writes an answer sheet to copy from |
+| `cbpr-intake-2025` | **Global CBPR intake questionnaire** (Global CBPR Forum; the September 2025 Program Requirements: 57 questions, one per requirement) | The Accountability Agent, usually in its portal: `fill` writes an answer sheet |
+| `prp-intake` | **Global PRP intake questionnaire** (18 questions, one per processor requirement) | The Accountability Agent: `fill` writes an answer sheet |
 
 ## How it works
 
@@ -39,6 +41,15 @@ A TX-RAMP certification request is answered in DIR's portal, so it has no workbo
 - **Follow-up questions** (GEN-03a, GEN-09a and the like) apply only when their question has the answer that triggers them. Once GEN-03 is answered No, GEN-03a is `not_applicable`.
 - **Required documents** (the authorization boundary diagram, the data flow diagram and the completed TX-RAMP Security Plan) are answered with an evidence reference from a record, for example `iso27001:EV-014`. The answer sheet shows the document's title and location. Validation checks that the evidence exists and is current (Q112).
 - **Facts stay with people.** Breach history, data location, insurance and prohibited-technology ties are never proposed from controls. Only GEN-05 and GEN-20 have a compliant answer that controls can back.
+### Global CBPR and PRP intake
+
+A company applies for Global CBPR certification (or PRP recognition) by answering the Forum's intake questionnaire for its Accountability Agent. Import it with **definition** `cbpr-intake-2025` (or `prp-intake`) and no workbook, then draft, review and approve as above. `fill` writes the answer sheet.
+
+- **One question per requirement.** Question `PR6` is requirement PR6 of the `cbpr` record; `PRP4` is PRP4. Topics are the catalog's own paraphrased titles, and the sections are its groups (Notice, Choice, Accountability and so on). The Forum's questions are not reproduced: read each one as the Forum and the agent word it before approving.
+- **Drafts come from the record.** A Ready requirement proposes **Yes**, with the control's implementation statement as the detail. Most intake questions also ask for a description or a document, so treat the detail as a draft to complete. A conditional requirement the record marks not applicable (children's information, direct marketing, sub-processors and so on) proposes **Not applicable** with the record's justification. Everything else waits for a person.
+- **Qualifications** (Notice, Choice, Access) go in the detail with their justification, the same words as in the record, so the agent sees the same reasoning in both.
+- **Before 1 April 2027** an agent may still use the earlier 50-question intake, whose numbers differ (requirement PR47 was question 40). Cross-walk the ids with the Forum's mark-up before copying answers.
+
 ### The Security Plan workbook
 
 The **TX-RAMP Security Plan workbook** is DIR's baseline: one row per control, each marked Level 1 and/or Level 2. Upload your copy and import it with **level** 1 or 2 (`--level`); the engine recognizes the workbook (definition `txramp-ssp-2`). Controls outside the level are `not_applicable`.

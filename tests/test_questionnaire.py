@@ -638,3 +638,65 @@ def test_txramp_security_plan_rows_levels_and_four_fields(tmp_path):
 def test_definition_is_recognized_from_the_workbook(tmp_path):
     assert Q.detect(make_ssp(tmp_path / "s.xlsx")) == "txramp-ssp-2"
     assert Q.detect(make_workbook(tmp_path / "h.xlsx")) == "hecvat-4"
+
+
+# ------------------------------------------------------------------ Global CBPR and PRP intake (portal forms)
+CBPR_CAT = ENGINE / "frameworks" / "cbpr" / "catalog.yaml"
+
+
+@pytest.mark.parametrize("qid,category", [("cbpr-intake-2025", "cbpr"), ("prp-intake", "prp")])
+def test_cbpr_forms_are_the_catalog_requirements_in_our_own_words(qid, category):
+    d = Q.load_definition(qid)
+    reqs = [r for r in yaml.safe_load(CBPR_CAT.read_text())["requirements"] if r["category"] == category]
+    assert d["form"] is True and d["maps_from_id"] == "cbpr"
+    assert list(d["questions"]) == [r["id"] for r in reqs]                  # one question per requirement, in order
+    for r in reqs:
+        q = d["questions"][r["id"]]
+        assert q["topic"] == r["title"] and q["section"] in d["sections"], r["id"]   # the catalog's paraphrase
+        assert ("Not applicable" in q["allowed"]) == (r["kind"] == "conditional"), r["id"]
+        assert q["compliant"] == "Yes"
+    assert len(d["questions"]) == {"cbpr": 57, "prp": 18}[category]
+
+
+def test_cbpr_intake_drafts_from_the_record_and_writes_the_answer_sheet(tmp_path):
+    root = tmp_path / "repo"
+    e = root / "engagement"
+    assert main(["--engagement", str(e), "new-engagement", "--client", "Larch & Finch", "--start", "2026-11-02",
+                 "--stage1", "2027-04-15", "--stage2", "2027-06-01", "--framework", "cbpr", "--categories", "cbpr",
+                 "--intake", str(root / "intake"), "--confirm-reset"]) == 0
+    _ev(e)
+    _ready(e, "PR6")
+    for rid, change in (("PR6", {"implementation": "The privacy statement is published at /privacy with an effective date."}),
+                        ("PR3", {"applicable": False, "justification": "The service is not offered to children."})):
+        f = e / "controls" / f"{rid}.yaml"
+        c = yaml.safe_load(f.read_text())
+        c.update(change)
+        f.write_text(yaml.safe_dump(c, sort_keys=False))
+    assert main(["--today", TODAY.isoformat(), "questionnaire", "import", "--root", str(root), "--definition",
+                 "cbpr-intake-2025", "--name", "cbpr-2027", "--requester", "Fictional Accountability Agent"]) == 0
+    qn = Q.load_questionnaire(root, "cbpr-2027")
+    assert len(qn.questions) == 57 and qn.qindex["PR6"]["sheet"] == "Notice"
+    run = ["--today", TODAY.isoformat(), "questionnaire", "draft", "--root", str(root), "--name", "cbpr-2027"]
+    assert main(run) == 0
+    a = Q.load_questionnaire(root, "cbpr-2027").aindex
+    assert a["PR6"]["status"] == "proposed" and a["PR6"]["answer"] == "Yes"
+    assert a["PR6"]["detail"].startswith("The privacy statement is published")
+    assert a["PR3"]["status"] == "proposed" and a["PR3"]["answer"] == "Not applicable"
+    assert a["PR3"]["detail"] == "The service is not offered to children." and a["PR3"]["source"] == "record:cbpr"
+    assert a["PR2"]["status"] == "needs_answer" and a["PR2"]["answer"] is None     # nothing in place: a person
+    assert a["PR1"]["status"] == "needs_answer"           # conditional but applicable: never assumed not applicable
+    p = qn.dir / "answers.yaml"
+    d = yaml.safe_load(p.read_text())
+    for x in d["answers"]:
+        if x["id"] in ("PR3", "PR6"):
+            x.update(status="approved", approved_by="Privacy Lead", approved_on="2026-11-06")
+    p.write_text(yaml.safe_dump(d, sort_keys=False))
+    out = tmp_path / "cbpr.md"
+    assert main(["--today", TODAY.isoformat(), "questionnaire", "fill", "--root", str(root), "--name", "cbpr-2027",
+                 "--out", str(out)]) == 0
+    text = out.read_text()
+    assert "Answer sheet for the Accountability Agent, 2026-11-06." in text
+    assert "| PR6 | Notice | Privacy statement | Yes | The privacy statement is published" in text
+    assert "| PR3 | Preventing harm | Parental consent or other basis for children's information | Not applicable | " \
+           "The service is not offered to children. | approved |" in text
+    assert "| PR2 |" not in text
