@@ -409,7 +409,8 @@ def form_questions(d: dict) -> list[dict]:
     out = []
     for qid, info in (d.get("questions") or {}).items():
         kind = info.get("answer") or "text"
-        out.append({"id": qid, "sheet": (d.get("sections") or {}).get(qid.split("-")[0], qid.split("-")[0]),
+        section = info.get("section") or qid.split("-")[0]
+        out.append({"id": qid, "sheet": (d.get("sections") or {}).get(section, section),
                     "answer_cell": None, "detail_cell": None,
                     "allowed": info.get("allowed") or ANSWER_CHOICES.get(kind), "kind": kind,
                     "question": info.get("topic") or "", "compliant": str(info.get("compliant") or ""),
@@ -562,6 +563,15 @@ def _gated_off(q: dict, d: dict, answers: dict[str, dict]) -> dict | None:
     return None
 
 
+def _excluded_in_record(prog, d: dict, qid: str, q: dict) -> bool:
+    """A question that is a catalog requirement (maps_from_id) which the record, in scope, marks not applicable, and
+    whose answer may be "Not applicable": the record's decision, with its justification, is the proposal."""
+    fw = d.get("maps_from_id")
+    rec = prog.records.get(fw) if fw else None
+    return bool(rec is not None and "Not applicable" in (q.get("allowed") or []) and qid in rec.requirement_index
+                and rec.in_category_scope(qid) and not rec.is_applicable(qid))
+
+
 def draft(qn: Questionnaire, prog, today: dt.date | None = None) -> dict:
     """Propose answers. Keeps everything a person wrote or approved; refreshes the rest."""
     today = today or prog.today
@@ -617,6 +627,11 @@ def draft(qn: Questionnaire, prog, today: dt.date | None = None) -> dict:
         elif qid in prof_map and str(profile.get(prof_map[qid]) or "").strip():
             entry.update(status="proposed", answer=str(profile[prof_map[qid]]).strip(),
                          source=f"profile:{prof_map[qid]}", support="n/a")
+        elif _excluded_in_record(prog, d, qid, q):
+            fw = d["maps_from_id"]
+            why = str(prog.records[fw].controls.get(qid, {}).get("justification") or "").strip()
+            entry.update(status="proposed", answer="Not applicable", detail=why or None, source=f"record:{fw}",
+                         support="n/a", basis=[f"{fw}:{qid} is marked not applicable in the record"])
         elif qid in (d.get("gate_hints") or {}):
             hint = d["gate_hints"][qid]
             if hint.get("record") in prog.records:
@@ -749,7 +764,8 @@ def fill_form(qn: Questionnaire, out: Path, include_proposed: bool = False, toda
     else:
         m = qn.meta
         lines = [f"# {m.get('title') or qn.definition['title']}" + (" (DRAFT, not approved)" if include_proposed else ""), "",
-                 f"Answer sheet for the {qn.definition.get('publisher', '')} portal, {(today or dt.date.today()).isoformat()}. "
+                 f"Answer sheet for {qn.definition.get('delivered_to') or 'the ' + qn.definition.get('publisher', '') + ' portal'}, "
+                 f"{(today or dt.date.today()).isoformat()}. "
                  "Copy each answer into the field with the same question id. Questions not listed are unanswered "
                  "or don't apply.", "", "| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
         lines += ["| " + " | ".join(_cell_text(c) for c in r) + " |" for r in rows]

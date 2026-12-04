@@ -17,9 +17,9 @@ on:
         description: "short name for this questionnaire, e.g. hecvat-state-university-2026"
         required: true
       definition:
-        description: "import: which questionnaire (hecvat-4: a workbook; txramp-aq-2: TX-RAMP, answered in DIR's portal)"
+        description: "import: which questionnaire (hecvat-4: a workbook; txramp-aq-2: TX-RAMP portal; cbpr-intake-2025 / prp-intake: Global CBPR / PRP intake, no workbook)"
         type: choice
-        options: [hecvat-4, txramp-aq-2]
+        options: [hecvat-4, txramp-aq-2, cbpr-intake-2025, prp-intake]
         default: hecvat-4
       workbook:
         description: "import: path of the uploaded workbook, e.g. questionnaires/inbox/HECVAT414.xlsx (none for a portal form)"
