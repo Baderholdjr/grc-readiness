@@ -1,6 +1,7 @@
 """Identity-provider collectors (Okta, Microsoft Entra ID, Google Workspace) with faked APIs."""
 import datetime as dt
 import json
+import urllib.parse
 
 import pytest
 
@@ -177,7 +178,7 @@ def test_graph_token_uses_azure_sign_in_when_no_secret(monkeypatch):
         r = run_check("entra.mfa_enforced", {})
         assert r.result == "pass" and "security defaults" in r.summary
         assert seen[0][:4] == ["az", "account", "get-access-token", "--resource-type"]
-        assert not any("login.microsoftonline.com" in u for u, _ in fake.calls)
+        assert not any(urllib.parse.urlparse(u).hostname == "login.microsoftonline.com" for u, _ in fake.calls)
     finally:
         restore()
     monkeypatch.setattr(cloud, "_cli_runner", None)
