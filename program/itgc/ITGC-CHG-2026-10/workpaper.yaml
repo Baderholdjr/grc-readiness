@@ -65,7 +65,9 @@ sample:
       result: exception
       note: no ticket reference in the commit message
   result: exception
-  auditor_note: ''
+  auditor_note: 'Confirmed. Pushed directly when the repository was created on 2026-10-08, so it had no pull request, approval
+    or gating checks (CHG-1, CHG-2, CHG-4). No other direct push in the period: CHG-1 passed for the other 29 sampled changes.
+    CHG-5 confirmed: no issue or ticket reference in the commit message. Deficiency, raised as NC-001.'
 - item: commit:2ca4a933c5
   title: Remove references to external repo; example evidence points to client systems
   author: Baderholdjr
@@ -89,7 +91,9 @@ sample:
       result: exception
       note: no ticket reference in the commit message
   result: exception
-  auditor_note: ''
+  auditor_note: 'Confirmed. Pushed directly when the repository was created on 2026-10-08, so it had no pull request, approval
+    or gating checks (CHG-1, CHG-2, CHG-4). No other direct push in the period: CHG-1 passed for the other 29 sampled changes.
+    CHG-5 confirmed: no issue or ticket reference in the commit message. Deficiency, raised as NC-001.'
 - item: '#14'
   title: Bump actions/upload-artifact from 4 to 6
   author: dependabot[bot]
@@ -113,7 +117,8 @@ sample:
       result: pass
       note: 'references #719'
   result: exception
-  auditor_note: ''
+  auditor_note: Confirmed. Opened by Dependabot and merged with no recorded approval by a person; merging is not an independent
+    review. Deficiency, raised as NC-001.
 - item: '#15'
   title: Bump actions/setup-python from 5 to 7
   author: dependabot[bot]
@@ -138,7 +143,8 @@ sample:
       result: pass
       note: 'references #1330'
   result: exception
-  auditor_note: ''
+  auditor_note: Confirmed. Opened by Dependabot and merged with no recorded approval by a person; merging is not an independent
+    review. Deficiency, raised as NC-001.
 - item: '#16'
   title: Bump actions/checkout from 4 to 7
   author: dependabot[bot]
@@ -163,7 +169,8 @@ sample:
       result: pass
       note: 'references #2454'
   result: exception
-  auditor_note: ''
+  auditor_note: Confirmed. Opened by Dependabot and merged with no recorded approval by a person; merging is not an independent
+    review. Deficiency, raised as NC-001.
 - item: '#17'
   title: 'Release workflow: publish evidence package from a GitHub release'
   author: Baderholdjr
@@ -187,7 +194,8 @@ sample:
       result: pass
       note: references SHA-256
   result: exception
-  auditor_note: ''
+  auditor_note: 'Confirmed. Single-maintainer repository: the author merged the change with no second person''s approval.
+    Deficiency, raised as NC-001.'
 - item: '#19'
   title: 'CI: validate before unit tests; tests use a frozen fixture'
   author: Baderholdjr
@@ -211,7 +219,8 @@ sample:
       result: pass
       note: 'references #18'
   result: exception
-  auditor_note: ''
+  auditor_note: 'Confirmed. Single-maintainer repository: the author merged the change with no second person''s approval.
+    Deficiency, raised as NC-001.'
 - item: '#20'
   title: 'Automation: document ingestion and evidence collectors'
   author: Baderholdjr
@@ -235,7 +244,9 @@ sample:
       result: exception
       note: no ticket or issue reference in the title, description or branch
   result: exception
-  auditor_note: ''
+  auditor_note: 'Confirmed. Single-maintainer repository: the author merged the change with no second person''s approval.
+    CHG-5 confirmed: no issue or ticket reference; the pull request description was the only record of why. Deficiency, raised
+    as NC-001.'
 - item: '#22'
   title: 'Collect: clear error when Actions can''t open PRs'
   author: Baderholdjr
@@ -259,7 +270,9 @@ sample:
       result: exception
       note: no ticket or issue reference in the title, description or branch
   result: exception
-  auditor_note: ''
+  auditor_note: 'Confirmed. Single-maintainer repository: the author merged the change with no second person''s approval.
+    CHG-5 confirmed: no issue or ticket reference; the pull request description was the only record of why. Deficiency, raised
+    as NC-001.'
 - item: '#23'
   title: Publish browsable reports to a reports branch
   author: Baderholdjr
@@ -283,7 +296,9 @@ sample:
       result: exception
       note: no ticket or issue reference in the title, description or branch
   result: exception
-  auditor_note: ''
+  auditor_note: 'Confirmed. Single-maintainer repository: the author merged the change with no second person''s approval.
+    CHG-5 confirmed: no issue or ticket reference; the pull request description was the only record of why. Deficiency, raised
+    as NC-001.'
 - item: '#24'
   title: 'Engagement ops: new-engagement, owners, evidence linking, sandbox mode'
   author: Baderholdjr
@@ -308,7 +323,9 @@ sample:
       result: exception
       note: no ticket or issue reference in the title, description or branch
   result: exception
-  auditor_note: ''
+  auditor_note: 'Confirmed. Single-maintainer repository: the author merged the change with no second person''s approval.
+    CHG-5 confirmed: no issue or ticket reference; the pull request description was the only record of why. Deficiency, raised
+    as NC-001.'
 - item: '#26'
   title: 'Package the engine: thin client repos, reusable workflows, versioned upgrades'
   author: Baderholdjr
@@ -333,7 +350,9 @@ sample:
       result: exception
       note: no ticket or issue reference in the title, description or branch
   result: exception
-  auditor_note: ''
+  auditor_note: 'Confirmed. Single-maintainer repository: the author merged the change with no second person''s approval.
+    CHG-5 confirmed: no issue or ticket reference; the pull request description was the only record of why. Deficiency, raised
+    as NC-001.'
 - item: '#27'
   title: 'Engine 0.2.1: report unprotected branches on GitHub Free private repos'
   author: Baderholdjr
@@ -357,7 +376,9 @@ sample:
       result: exception
       note: no ticket or issue reference in the title, description or branch
   result: exception
-  auditor_note: ''
+  auditor_note: 'Confirmed. Single-maintainer repository: the author merged the change with no second person''s approval.
+    CHG-5 confirmed: no issue or ticket reference; the pull request description was the only record of why. Deficiency, raised
+    as NC-001.'
 - item: '#29'
   title: 'Engine 0.3.0: internal audit (9.2) and corrective actions (10.2)'
   author: Baderholdjr
@@ -382,7 +403,8 @@ sample:
       result: pass
       note: references SHA-256
   result: exception
-  auditor_note: ''
+  auditor_note: 'Confirmed. Single-maintainer repository: the author merged the change with no second person''s approval.
+    Deficiency, raised as NC-001.'
 - item: '#30'
   title: AI system impact assessments (C) — engine 0.4.0
   author: Baderholdjr
@@ -407,7 +429,8 @@ sample:
       result: pass
       note: references INV-001
   result: exception
-  auditor_note: ''
+  auditor_note: 'Confirmed. Single-maintainer repository: the author merged the change with no second person''s approval.
+    Deficiency, raised as NC-001.'
 - item: '#31'
   title: Policies and procedures as code (B) — engine 0.5.0
   author: Baderholdjr
@@ -432,7 +455,8 @@ sample:
       result: pass
       note: references SHA-256
   result: exception
-  auditor_note: ''
+  auditor_note: 'Confirmed. Single-maintainer repository: the author merged the change with no second person''s approval.
+    Deficiency, raised as NC-001.'
 - item: '#32'
   title: Management review (F) — engine 0.6.0
   author: Baderholdjr
@@ -457,7 +481,8 @@ sample:
       result: pass
       note: references SHA-256
   result: exception
-  auditor_note: ''
+  auditor_note: 'Confirmed. Single-maintainer repository: the author merged the change with no second person''s approval.
+    Deficiency, raised as NC-001.'
 - item: '#33'
   title: More evidence collectors (D) — engine 0.7.0
   author: Baderholdjr
@@ -481,7 +506,9 @@ sample:
       result: exception
       note: no ticket or issue reference in the title, description or branch
   result: exception
-  auditor_note: ''
+  auditor_note: 'Confirmed. Single-maintainer repository: the author merged the change with no second person''s approval.
+    CHG-5 confirmed: no issue or ticket reference; the pull request description was the only record of why. Deficiency, raised
+    as NC-001.'
 - item: '#34'
   title: Auditor package (G) — engine 0.8.0
   author: Baderholdjr
@@ -505,7 +532,8 @@ sample:
       result: pass
       note: references SHA-256
   result: exception
-  auditor_note: ''
+  auditor_note: 'Confirmed. Single-maintainer repository: the author merged the change with no second person''s approval.
+    Deficiency, raised as NC-001.'
 - item: '#36'
   title: Hours tracking (H) — engine 0.9.0
   author: Baderholdjr
@@ -530,7 +558,8 @@ sample:
       result: pass
       note: references GAP-01
   result: exception
-  auditor_note: ''
+  auditor_note: 'Confirmed. Single-maintainer repository: the author merged the change with no second person''s approval.
+    Deficiency, raised as NC-001.'
 - item: '#38'
   title: Excel workbook export (J) — engine 0.10.0
   author: Baderholdjr
@@ -554,7 +583,9 @@ sample:
       result: exception
       note: no ticket or issue reference in the title, description or branch
   result: exception
-  auditor_note: ''
+  auditor_note: 'Confirmed. Single-maintainer repository: the author merged the change with no second person''s approval.
+    CHG-5 confirmed: no issue or ticket reference; the pull request description was the only record of why. Deficiency, raised
+    as NC-001.'
 - item: '#39'
   title: Client view (I) — engine 0.11.0
   author: Baderholdjr
@@ -578,7 +609,9 @@ sample:
       result: exception
       note: no ticket or issue reference in the title, description or branch
   result: exception
-  auditor_note: ''
+  auditor_note: 'Confirmed. Single-maintainer repository: the author merged the change with no second person''s approval.
+    CHG-5 confirmed: no issue or ticket reference; the pull request description was the only record of why. Deficiency, raised
+    as NC-001.'
 - item: '#40'
   title: 'Client site: readiness portal; answers arrive as reviewed PRs (engine 0.12.0)'
   author: Baderholdjr
@@ -603,7 +636,9 @@ sample:
       result: exception
       note: no ticket or issue reference in the title, description or branch
   result: exception
-  auditor_note: ''
+  auditor_note: 'Confirmed. Single-maintainer repository: the author merged the change with no second person''s approval.
+    CHG-5 confirmed: no issue or ticket reference; the pull request description was the only record of why. Deficiency, raised
+    as NC-001.'
 - item: '#42'
   title: 'Client site: failure reference codes and Worker logs (0.12.1)'
   author: Baderholdjr
@@ -627,7 +662,9 @@ sample:
       result: exception
       note: no ticket or issue reference in the title, description or branch
   result: exception
-  auditor_note: ''
+  auditor_note: 'Confirmed. Single-maintainer repository: the author merged the change with no second person''s approval.
+    CHG-5 confirmed: no issue or ticket reference; the pull request description was the only record of why. Deficiency, raised
+    as NC-001.'
 - item: '#44'
   title: User manual; hours kept out of auditor-facing output; clear YAML errors (0.12.2)
   author: Baderholdjr
@@ -651,7 +688,9 @@ sample:
       result: exception
       note: no ticket or issue reference in the title, description or branch
   result: exception
-  auditor_note: ''
+  auditor_note: 'Confirmed. Single-maintainer repository: the author merged the change with no second person''s approval.
+    CHG-5 confirmed: no issue or ticket reference; the pull request description was the only record of why. Deficiency, raised
+    as NC-001.'
 - item: '#45'
   title: ISO 27001, two frameworks per client repo, reviewed cross-framework reuse (0.13.0)
   author: Baderholdjr
@@ -676,7 +715,8 @@ sample:
       result: pass
       note: references GAP-01
   result: exception
-  auditor_note: ''
+  auditor_note: 'Confirmed. Single-maintainer repository: the author merged the change with no second person''s approval.
+    Deficiency, raised as NC-001.'
 - item: '#47'
   title: SOC 2 framework (engine 0.14.0)
   author: Baderholdjr
@@ -701,7 +741,9 @@ sample:
       result: exception
       note: no ticket or issue reference in the title, description or branch
   result: exception
-  auditor_note: ''
+  auditor_note: 'Confirmed. Single-maintainer repository: the author merged the change with no second person''s approval.
+    CHG-5 confirmed: no issue or ticket reference; the pull request description was the only record of why. Deficiency, raised
+    as NC-001.'
 - item: '#48'
   title: Document loading for every record (engine 0.14.1)
   author: Baderholdjr
@@ -725,7 +767,9 @@ sample:
       result: exception
       note: no ticket or issue reference in the title, description or branch
   result: exception
-  auditor_note: ''
+  auditor_note: 'Confirmed. Single-maintainer repository: the author merged the change with no second person''s approval.
+    CHG-5 confirmed: no issue or ticket reference; the pull request description was the only record of why. Deficiency, raised
+    as NC-001.'
 - item: '#49'
   title: Smaller, shorter-lived run artifacts (0.14.2)
   author: Baderholdjr
@@ -749,7 +793,9 @@ sample:
       result: exception
       note: no ticket or issue reference in the title, description or branch
   result: exception
-  auditor_note: ''
+  auditor_note: 'Confirmed. Single-maintainer repository: the author merged the change with no second person''s approval.
+    CHG-5 confirmed: no issue or ticket reference; the pull request description was the only record of why. Deficiency, raised
+    as NC-001.'
 - item: '#50'
   title: Add PolyForm Noncommercial 1.0.0 license
   author: Baderholdjr
@@ -773,7 +819,9 @@ sample:
       result: exception
       note: no ticket or issue reference in the title, description or branch
   result: exception
-  auditor_note: ''
+  auditor_note: 'Confirmed. Single-maintainer repository: the author merged the change with no second person''s approval.
+    CHG-5 confirmed: no issue or ticket reference; the pull request description was the only record of why. Deficiency, raised
+    as NC-001.'
 - item: '#51'
   title: 'LICENSE: full PolyForm text with Required Notice'
   author: Baderholdjr
@@ -797,7 +845,9 @@ sample:
       result: exception
       note: no ticket or issue reference in the title, description or branch
   result: exception
-  auditor_note: ''
+  auditor_note: 'Confirmed. Single-maintainer repository: the author merged the change with no second person''s approval.
+    CHG-4 confirmed: merged while a check was still running. CHG-5 confirmed: no issue or ticket reference; the pull request
+    description was the only record of why. Deficiency, raised as NC-001.'
 results:
   tested: 31
   exceptions: 31
@@ -877,12 +927,18 @@ results:
       - '#49'
       - '#50'
       - '#51'
-conclusion: not_concluded
-summary: ''
+conclusion: not_effective
+summary: 'Not effective for October 2026. All 31 sampled changes lacked approval by a person other than the author (CHG-2):
+  the repository had a single maintainer, so nobody else could approve. Two changes were pushed directly when the repository
+  was created (CHG-1), three merged without completed checks (CHG-4), and 19 had no ticket reference (CHG-5). CHG-3 could
+  not be tested, as there were no independent approvals. Every change after the first day came through a pull request, and
+  checks had passed on 28 of the 31 sampled, which limits the risk but is not a substitute for independent review. Raised
+  as NC-001.'
 exception_rationale: ''
-findings: []
+findings:
+- NC-001
 prepared_by: grc itgc (automated)
-performed_by: ''
-performed_on: null
+performed_by: Baderholdjr
+performed_on: '2026-12-04'
 reviewed_by: ''
 reviewed_on: null
