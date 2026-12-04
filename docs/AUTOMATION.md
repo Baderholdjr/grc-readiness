@@ -194,6 +194,44 @@ Register an app with the **application** permission `Sites.Read.All` (or `Sites.
 
 Uses the same GCP sign-in as the cloud checks (workload identity). Enable the **Google Drive API** in that project and share the folder (or the shared drive) with the service account as **Viewer**. Then `gdrive.documents` takes `folder_id`, `names` and `max_age_days`, like the SharePoint check; for a folder in a shared drive, add `drive_id`.
 
+### Identity providers (MFA and unused accounts)
+
+Four checks look at the client's sign-in system: every active account uses MFA, MFA is required by policy, and accounts nobody has used are switched off. Snapshots keep the provider's account **ids** (for example `00u1a2b3` or a GUID), statuses and dates only, never names or email addresses. The client looks an id up in their own admin console.
+
+| Collector | Fails when | Sign-in |
+|---|---|---|
+| `okta.users` | An active account has no active MFA factor (security questions and email don't count), or hasn't signed in for `max_inactive_days` | **Variable** `OKTA_BASE_URL` (e.g. `https://acme.okta.com`), **secret** `OKTA_API_TOKEN`: a token created by a **Read-only Administrator** |
+| `entra.users` | An enabled account isn't registered for MFA, or hasn't signed in for `max_inactive_days` | The Azure OIDC sign-in below (no secret), or `MS_TENANT_ID`, `MS_CLIENT_ID` and the secret `MS_CLIENT_SECRET` |
+| `entra.mfa_enforced` | Security defaults are off **and** no enabled Conditional Access policy requires MFA for all users and all apps; or that policy leaves out more than `max_excluded` users (default 2, for break-glass accounts), or any group or role | Same |
+| `google_workspace.users` | An active account isn't enrolled in 2-Step Verification (with `require_enforced: true`, also not *enforced*), or hasn't signed in for `max_inactive_days` | The GCP workload-identity sign-in below (no key) |
+
+Shared settings: `require_mfa` (default true), `max_inactive_days` (default 90; `null` turns the check off; an account that never signed in counts from the day it was created) and `exclude`, a list of account ids left out on purpose, such as break-glass accounts. Excluded ids are listed in the snapshot, and any that no longer exist are flagged, so an auditor can see and question them. Suspended, archived, disabled and never-activated accounts are not checked. Entra guests are left out unless `include_guests: true`.
+
+**Microsoft Entra ID.** Give the app the Azure sign-in already uses (variables `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`) these Microsoft Graph **application** permissions, with admin consent: `User.Read.All`, `AuditLog.Read.All`, `UserAuthenticationMethod.Read.All` and `Policy.Read.All`. `AZURE_SUBSCRIPTION_ID` may be left empty when the client has no Azure subscription. Sign-in activity, the MFA registration report and Conditional Access need **Entra ID P1 or P2**. Without them the checks say what they couldn't read, rather than passing.
+
+**Google Workspace.** In the Admin console, go to **Account → Admin roles**, create a role with only **Admin API privileges → Users → Read**, and assign it to the GCP service account by its email address. No domain-wide delegation and no key are needed. Enable the **Admin SDK API** in the workload-identity project.
+
+**Okta.** Create a token while signed in as a user who holds only the **Read-only Administrator** role, and store it as the secret `OKTA_API_TOKEN`. The check reads one list of users, then each active user's factors, so a large tenant takes a few minutes; `max_users` (default 2000) caps it and marks the result truncated. A client repository created before engine 0.33.0 needs one line added to its `collect.yml` wrapper to pass this secret: `OKTA_API_TOKEN: ${{ secrets.OKTA_API_TOKEN }}`.
+
+```yaml
+- evidence: EV-150
+  title: Every active account uses MFA and unused accounts are switched off
+  collector: entra.users            # or okta.users, google_workspace.users
+  type: config
+  params:
+    max_inactive_days: 90
+    exclude: ["8f1c2d3e-0000-4000-8000-000000000001"]   # break-glass account, see the access standard
+  supports: ["A.8.5:implemented", "A.5.18:implemented"]
+- evidence: EV-151
+  title: MFA is required for everyone by Conditional Access
+  collector: entra.mfa_enforced
+  type: config
+  params: {max_excluded: 2}
+  supports: ["A.8.5:implemented"]
+```
+
+Typical requirements: ISO/IEC 27001 A.5.17, A.5.18 and A.8.5; SOC 2 CC6.1 and CC6.2; HIPAA 164.312(d); FedRAMP 20x KSI-IAM-APM (MFA) and KSI-IAM-AAM (account management).
+
 ### Model registries
 
 - **SageMaker Model Registry** (`aws.sagemaker_model_registry`) uses the AWS sign-in; the role needs `sagemaker:ListModelPackages` and `sagemaker:DescribeModelPackage`. For each model package group it checks the latest version is **Approved**, nothing has waited longer than `max_pending_days` for approval, and optionally that the approver differs from the creator (`require_independent_approval`, based on `CreatedBy` / `LastModifiedBy`, so sample the approvals in the audit as well; identities aren't stored in the snapshot, only whether they differ) and that a model card is attached (`require_model_card`).
@@ -266,6 +304,7 @@ sandbox:
 | Drata | `sandbox/drata.yaml`: API path → response. Supports `pages:` for pagination and `by_param:` for filtered counts. |
 | AWS | `sandbox/aws.yaml`: CloudTrail trails and status, S3 buckets, log groups |
 | Azure / GCP | `sandbox/cli.yaml`: CLI command prefix → JSON output |
+| Jira, Microsoft Graph (SharePoint, Entra ID), Google Drive and Workspace, Okta, MLflow | `sandbox/http.yaml`: URL path → response |
 | AI drafting | `sandbox/ai_draft.json`: returned for any intake document. No document leaves GitHub. |
 
 GitHub checks still run for real. Evidence, snapshots, PRs and reports produced in sandbox mode are all labelled `[SANDBOX]`. Turn the sandbox off once real credentials are in place.

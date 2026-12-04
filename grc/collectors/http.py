@@ -17,10 +17,16 @@ class HTTPError(Exception):
 def request(method: str, url: str, headers: dict | None = None, params: dict | None = None,
             body: dict | None = None, retries: int = 3, timeout: int = 60, form: dict | None = None):
     """JSON request (or form-encoded when `form` is given, e.g. OAuth token endpoints)."""
+    return request_with_headers(method, url, headers, params, body, retries, timeout, form)[0]
+
+
+def request_with_headers(method: str, url: str, headers: dict | None = None, params: dict | None = None,
+                         body: dict | None = None, retries: int = 3, timeout: int = 60, form: dict | None = None):
+    """As request(), returning (body, response headers with lower-case names), e.g. for Link-header paging."""
     from .. import sandbox
     canned = sandbox.handle(method, url, params, body if form is None else form)
     if canned is not sandbox.NOT_HANDLED:
-        return canned
+        return canned, {}
     if params:
         pairs = []
         for k, v in params.items():
@@ -44,7 +50,7 @@ def request(method: str, url: str, headers: dict | None = None, params: dict | N
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:  # nosec B310 - https only (checked above)
                 raw = resp.read()
-                return json.loads(raw) if raw else None
+                return (json.loads(raw) if raw else None), {k.lower(): v for k, v in resp.headers.items()}
         except urllib.error.HTTPError as exc:
             if exc.code in (429, 500, 502, 503, 504, 529) and attempt < retries - 1:
                 time.sleep(2 ** attempt * 2)

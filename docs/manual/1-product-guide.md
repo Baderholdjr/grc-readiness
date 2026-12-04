@@ -201,6 +201,7 @@ What the GRC Readiness Engine does, feature by feature. Each section starts in p
 > - **Drata:** policies, risks, vendors, training, monitoring tests
 > - **AWS:** CloudTrail, S3, log retention, SageMaker model registry
 > - **Azure and Google Cloud**
+> - **Identity providers** (Okta, Microsoft Entra ID, Google Workspace): every active account uses MFA, MFA is required, unused accounts are switched off
 > - **Jira:** JQL with SLA checks
 > - **SharePoint** (Microsoft Graph) and **Google Drive:** documents published and current
 > - **MLflow:** model metadata and approvals
