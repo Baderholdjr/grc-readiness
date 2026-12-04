@@ -28,7 +28,7 @@
 
 - **Policies and procedures:** 0 of 17 approved and current
 
-- **Expired evidence:** 2 · **Failing collector checks:** 1
+- **Expired evidence:** 2 · **Failing collector checks:** 2
 - **Budget:** 18 / 200 hours
 
 | Test | ✅ Verified | 🟡 Partial | ❔ Claimed | ⬜ Not started |
@@ -38,7 +38,7 @@
 | Evidence exists | 5 | 3 | 0 | 57 |
 | Tested | 0 | 1 | 0 | 64 |
 
-**Validation:** 1 errors · 20 warnings · 16 unverified claims
+**Validation:** 1 errors · 21 warnings · 16 unverified claims
 
 <details><summary>Errors (1)</summary>
 
@@ -46,7 +46,7 @@
 
 </details>
 
-<details><summary>Warnings (20)</summary>
+<details><summary>Warnings (21)</summary>
 
 - `W101` A.4.2.implemented: EV-002 expires 2027-01-03. — `engagement/controls/A.4.2.yaml`
 - `W101` A.6.2.4.implemented: EV-009 expires 2027-01-03. — `engagement/controls/A.6.2.4.yaml`
@@ -66,7 +66,8 @@
 - `W104` GAP-07 is past due (2026-11-30). — `engagement/gaps.yaml`
 - `W104` GAP-10 is past due (2026-11-20). — `engagement/gaps.yaml`
 - `W104` GAP-11 is past due (2026-11-13). — `engagement/gaps.yaml`
-- `W108` EV-102 (Engagement repo: independent review of merged changes (90 days)) collector check is failing: Baderholdjr/grc-readiness: 0/47 merged PRs independently approved (90d) | 47 of 47 merged PRs had no independent approval: #68, #67, #66, #65, #64, #63, #62, #61, #60, #59, #58, #57, #51, #50, #49, # — `engagement/evidence/collected.yaml`
+- `W108` EV-101 (Engagement repo: main branch protection) collector check is failing: Baderholdjr/grc-readiness@main: 0 approval(s), checks=['Code scan (bandit)', 'Dependency locks are current', 'Dependency vulnerabilities (pip-audit)', 'Workflow scan (zizmor)', 'validate'] | requires 0 approval(s); expected — `engagement/evidence/collected.yaml`
+- `W108` EV-102 (Engagement repo: independent review of merged changes (90 days)) collector check is failing: Baderholdjr/grc-readiness: 0/72 merged PRs independently approved (90d) | 72 of 72 merged PRs had no independent approval: #89, #88, #87, #86, #85, #84, #83, #82, #81, #80, #79, #78, #77, #76, #75, # — `engagement/evidence/collected.yaml`
 - `W140` 17 of 17 library documents not started: DOC-SCOPE, DOC-AI-POLICY, DOC-ROLES, DOC-RISK, DOC-IMPACT, DOC-OBJECTIVES, DOC-PEOPLE, DOC-DOCINFO, DOC-RESOURCES, DOC-LIFECYCLE, DOC-DATA, DOC-COMMS, DOC-USE, DOC-THIRDPARTY, DOC-AUDIT, DOC-REVIEW, DOC-IMPROVE (`grc docs new all`). — `engagement/documents`
 
 </details>

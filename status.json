@@ -44,6 +44,7 @@
     "EV-012"
   ],
   "evidence_failing": [
+    "EV-101",
     "EV-102"
   ],
   "findings_total": 0,
@@ -64,7 +65,7 @@
   "hours_forecast": null,
   "findings": {
     "error": 1,
-    "warning": 20,
+    "warning": 21,
     "info": 16
   }
 }
