@@ -5,6 +5,8 @@ As of **2026-12-04**: 0/65 applicable requirements ready · 5.4% of evidence-tes
 
 Legend: ✅ verified · 🟡 partial · ❔ client claim, not yet evidenced · ⬜ not started
 
+Requirement titles are our wording; each ID is the item in ISO/IEC 42001:2023, where the official wording is.
+
 ## Clause 4 Context of the organization
 
 | ID | Requirement | Type | Owner | Documented | Implemented | Evidenced | Tested | State | Gaps | Evidence |

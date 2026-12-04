@@ -3,6 +3,8 @@
 
 Annex A controls with inclusion/exclusion justification and implementation status. Approval of the Statement of Applicability is recorded by merging the PR that changes it.
 
+Requirement titles are our wording; each ID is the item in ISO/IEC 42001:2023, where the official wording is.
+
 | Control | Title | Applicable | Justification | Implementation | State | Owner |
 |---|---|---|---|---|---|---|
 | A.2.2 | AI policy | Yes | Included: in scope for AI products built and provided by the Innovation and Platform teams. |  | Not started | VP Engineering |
