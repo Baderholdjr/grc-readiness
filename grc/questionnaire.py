@@ -741,7 +741,9 @@ def _cell_text(s: str) -> str:
 def fill_form(qn: Questionnaire, out: Path, include_proposed: bool = False, today: dt.date | None = None,
               prog=None) -> dict:
     """A form is answered in a portal: write an answer sheet to copy from (Markdown, or CSV by extension)."""
+    from . import sources
     picked, refused, skipped = _to_send(qn, include_proposed, prog)
+    spec = qn.definition.get("cite")
     rows = []
     for a, q, detail in picked:
         ans = str(a["answer"])
@@ -749,11 +751,12 @@ def fill_form(qn: Questionnaire, out: Path, include_proposed: bool = False, toda
             rec, ev = prog.evidence(ans)
             if ev:
                 ans = f"{ev.get('title')} ({ans}; {ev.get('location')})"
-        rows.append([q["id"], q.get("sheet") or "", q.get("question") or "", ans, detail,
-                     "approved" if a.get("status") == "approved" else "DRAFT - not approved"])
+        c = sources.cite(spec, q["id"])
+        rows.append([q["id"], *([c["ref"] if c else ""] if spec else []), q.get("sheet") or "", q.get("question") or "",
+                     ans, detail, "approved" if a.get("status") == "approved" else "DRAFT - not approved"])
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    head = ["Question", "Section", "Topic", "Answer", "Detail", "Status"]
+    head = ["Question", *(["Source"] if spec else []), "Section", "Topic", "Answer", "Detail", "Status"]
     if out.suffix.lower() == ".csv":
         import csv
         with out.open("w", newline="", encoding="utf-8") as fh:
@@ -767,7 +770,11 @@ def fill_form(qn: Questionnaire, out: Path, include_proposed: bool = False, toda
                  f"Answer sheet for {qn.definition.get('delivered_to') or 'the ' + qn.definition.get('publisher', '') + ' portal'}, "
                  f"{(today or dt.date.today()).isoformat()}. "
                  "Copy each answer into the field with the same question id. Questions not listed are unanswered "
-                 "or don't apply.", "", "| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
+                 "or don't apply."]
+        if spec:
+            lines.append(f"Topics are {sources.WORDING[spec['wording']]}; the Source column is the item in the "
+                         f"{spec.get('document') or 'source'}, where its official wording is.")
+        lines += ["", "| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
         lines += ["| " + " | ".join(_cell_text(c) for c in r) + " |" for r in rows]
         out.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return {"written": len(rows), "left_blank": skipped, "refused": refused}

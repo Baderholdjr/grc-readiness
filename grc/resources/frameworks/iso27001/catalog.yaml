@@ -15,6 +15,12 @@ framework:
   short_name: ISO 27001
   management_system: Information security management system (ISMS)
   source: https://www.iso.org/standard/27001
+  cite:   # the grey note beside our wording (grc/sources.py)
+    wording: ours
+    document: "ISO/IEC 27001:2022"
+    refs:
+      - {match: '^A\.(.+)$', as: 'Annex A {1}'}
+      - {match: '^(.+)$', as: 'clause {1}'}
 
 groups:
   - {id: "4",   title: "Context of the organization"}

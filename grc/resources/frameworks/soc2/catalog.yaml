@@ -19,6 +19,11 @@ framework:
   short_name: SOC 2
   management_system: System of internal control over the service (the SOC 2 system)
   source: https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022
+  cite:   # the grey note beside our wording (grc/sources.py)
+    wording: ours
+    document: "AICPA Trust Services Criteria (2017)"
+    refs:
+      - {match: '^(.+)$', as: '{1}'}
 
 kinds:
   criterion: {label: "Trust Services Criterion", short: "Criterion", mandatory: false}

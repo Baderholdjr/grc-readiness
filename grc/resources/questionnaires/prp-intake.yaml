@@ -15,6 +15,7 @@ title: Global PRP intake questionnaire
 publisher: Global CBPR Forum
 delivered_to: the Accountability Agent
 form: true
+cite: {wording: ours, document: "Global PRP intake questionnaire", refs: [{match: '^PRP(\d+)$', as: 'question {1}'}]}
 maps_from_id: cbpr
 tested_versions: ["18 requirements"]
 sections:

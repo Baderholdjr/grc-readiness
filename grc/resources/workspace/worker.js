@@ -314,9 +314,12 @@ export function recordView(repo, r) {
     const d = parseYaml(text);
     if (!d || typeof d !== "object") continue;
     const head = /^#\s*(\S+)\s+(.+)$/m.exec(text.split("\n")[0] || "");
+    // "# Intent (our wording · ISO/IEC 27001:2022, clause 4.1): ..." in files made by engine 0.35.0 or later
+    const intent = /^#\s*Intent\s*\((.+?·.+?)\):\s/.exec(text.split("\n")[1] || "");
     const test = d.test && typeof d.test === "object" ? d.test : {};
     reqs.push({
-      id: str(d.id, 120), title: head ? str(head[2], 200) : "", path: `engagement/controls/${e.name}`,
+      id: str(d.id, 120), title: head ? str(head[2], 200) : "", source: intent ? str(intent[1], 200) : "",
+      path: `engagement/controls/${e.name}`,
       owner: str(d.owner, 200), implementation: str(d.implementation), applicable: d.applicable !== false,
       legs: Object.fromEntries(LEGS.map((l) => {
         const x = test[l] && typeof test[l] === "object" ? test[l] : {};

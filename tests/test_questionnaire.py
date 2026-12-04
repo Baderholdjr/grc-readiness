@@ -525,12 +525,14 @@ def test_txramp_form_drafts_follow_ups_documents_and_answer_sheet(tmp_path):
     assert "Q112" not in _codes(root)
     assert main(fill) == 0
     text = out.read_text()
-    assert "| GEN-03 | General | Significant security breach in last 3 years | No |  | approved |" in text
+    assert "| GEN-03 | GEN-03 | General | Significant security breach in last 3 years | No |  | approved |" in text
+    assert "| DOC-ABD | portal field without an id |" in text                  # an id of ours, not DIR's
+    assert "Topics are our wording; the Source column is the item in the TX-RAMP Assessment Questionnaire" in text
     assert "Information security policy, approved (iso27001:EV-001; drive://x)" in text
     assert "GEN-03a" not in text
     csv_out = tmp_path / "sheet.csv"
     assert main(fill[:-1] + [str(csv_out)]) == 0
-    assert csv_out.read_text().splitlines()[0] == "Question,Section,Topic,Answer,Detail,Status"
+    assert csv_out.read_text().splitlines()[0] == "Question,Source,Section,Topic,Answer,Detail,Status"
 
 
 # ------------------------------------------------------------------ TX-RAMP Security Plan (one row per control)
@@ -696,7 +698,8 @@ def test_cbpr_intake_drafts_from_the_record_and_writes_the_answer_sheet(tmp_path
                  "--out", str(out)]) == 0
     text = out.read_text()
     assert "Answer sheet for the Accountability Agent, 2026-11-06." in text
-    assert "| PR6 | Notice | Privacy statement | Yes | The privacy statement is published" in text
-    assert "| PR3 | Preventing harm | Parental consent or other basis for children's information | Not applicable | " \
+    assert "| PR6 | question 6 | Notice | Privacy statement | Yes | The privacy statement is published" in text
+    assert "Topics are our wording; the Source column is the item in the Global CBPR intake questionnaire (2025)" in text
+    assert "| PR3 | question 3 | Preventing harm | Parental consent or other basis for children's information | Not applicable | " \
            "The service is not offered to children. | approved |" in text
     assert "| PR2 |" not in text

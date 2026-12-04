@@ -228,7 +228,10 @@ def main(src: str, dest: str) -> None:
     data = {
         "framework": {"id": "fedramp20x", "name": "FedRAMP 20x (FedRAMP Consolidated Rules for 2026)",
                       "short_name": "FedRAMP 20x", "management_system": "Security program for the cloud service offering",
-                      "source": "https://github.com/FedRAMP/rules", "version": d["info"]["version"]},
+                      "source": "https://github.com/FedRAMP/rules", "version": d["info"]["version"],
+                      # the grey note beside each requirement (grc/sources.py): FedRAMP's own words
+                      "cite": {"wording": "official", "document": "FedRAMP Consolidated Rules 2026",
+                               "refs": [{"match": "^(.+)$", "as": "{1}"}]}},
         "kinds": {"indicator": {"label": "Key Security Indicator", "short": "KSI", "mandatory": True},
                   "rule": {"label": "FedRAMP rule (MUST)", "short": "Rule", "mandatory": True},
                   "recommendation": {"label": "FedRAMP rule (SHOULD)", "short": "Should", "mandatory": False}},

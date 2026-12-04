@@ -103,7 +103,8 @@ def cmd_init(args) -> int:
             data["justification"] = ""
         data.update({"owner": "", "implementation": "",
                      "test": {k: {"status": "not_started", "evidence": []} for k in LEGS}})
-        header = f"# {r['id']} {r['title']}\n# Intent (paraphrased): {r['intent']}\n"
+        # where the wording comes from (grc/sources.py): "our wording · ...", "official text · ...", or the old label
+        header = f"# {r['id']} {r['title']}\n# Intent ({model.source_note(r['id']) or 'paraphrased'}): {r['intent']}\n"
         (cdir / control_filename(r["id"])).write_text(header + yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
         created += 1
     print(f"created {created} control file(s) in {cdir}")

@@ -26,6 +26,12 @@ framework:
   management_system: Privacy program for personal information
   source: https://www.globalcbpr.org/documents/
   version: "Global CBPR Program Requirements, September 2025 update (effective 1 April 2027); Global PRP Program Requirements"
+  cite:   # the grey note beside our wording (grc/sources.py)
+    wording: ours
+    document: "Global CBPR Program Requirements (2025)"
+    refs:
+      - {match: '^PRP(\d+)$', as: 'requirement {1}', document: "Global PRP Program Requirements"}
+      - {match: '^PR(\d+)$', as: 'requirement {1}'}
 
 kinds:
   requirement: {label: "Program requirement", short: "Requirement", mandatory: true}

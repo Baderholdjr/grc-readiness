@@ -177,3 +177,13 @@ test("review cases: verified checks are left alone, hidden keys are caught, toke
   assert.match(await cb.text(), /Expire user authorization tokens/);
   assert.deepEqual(gh.revoked, { access_token: "ghu_user_token" });
 });
+
+test("the grey source note is read from the control file's Intent line, and only when it names a source", () => {
+  const file = (name, text) => ({ name, object: { text } });
+  const v = W.recordView(REPO, { engagement: { text: "client: X\nframework: gdpr\n" }, controls: { entries: [
+    file("Art5(1)(a).yaml", "# Art5(1)(a) Lawfulness, fairness and transparency\n# Intent (our plain-language summary · GDPR (Regulation (EU) 2016/679), Article 5(1)(a)): Personal data is processed lawfully (see Art. 6): fairly.\nid: Art5(1)(a)\n"),
+    file("Art6.yaml", "# Art6 Lawful basis\n# Intent (paraphrased): A basis for each purpose.\nid: Art6\n"),
+    file("Art7.yaml", "# Art7 Consent\nid: Art7\n") ] } });
+  assert.deepEqual(v.requirements.map((r) => [r.id, r.source]), [
+    ["Art5(1)(a)", "our plain-language summary · GDPR (Regulation (EU) 2016/679), Article 5(1)(a)"], ["Art6", ""], ["Art7", ""]]);
+});

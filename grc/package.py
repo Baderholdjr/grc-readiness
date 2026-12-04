@@ -194,6 +194,8 @@ def index_markdown(model: Engagement, findings, files: dict[str, dict], label: s
             refs = ", ".join(str(x) for x in leg.get("evidence") or [])
             legs.append(f"{leg_effective(model, leg)}" + (f": {refs}" if refs else ""))
         rows.append([rid, r["title"], c.get("owner") or "—", requirement_state(model, rid), *legs])
+    if model.wording_line():
+        L.append(model.wording_line() + "\n\n")
     L.append(_table(["Req.", "Title", "Owner", "State", "Documented", "Implemented", "Evidenced", "Tested"], rows))
     cited = sorted({str(x) for c in model.controls.values() for k in LEGS
                     for x in (((c.get("test") or {}).get(k) or {}).get("evidence") or [])})

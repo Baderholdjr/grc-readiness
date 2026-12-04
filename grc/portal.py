@@ -176,6 +176,7 @@ def _requests(model: Engagement, subs: dict[str, dict], primary: bool = True) ->
             "key": key, "framework": fw, "kind": i["kind"], "ref": i["ref"], "title": title, "owner": i["owner"],
             "due": i["due"].isoformat() if i["due"] else None, "overdue": i["overdue"], "asks": asks, "why": why,
             "examples": examples, "action": action, "answerable": not aggregate,
+            "source": model.source_note(i["ref"]) if r else "",
             "submission": {"status": sub["status"], "at": sub["at"][:10], "note": sub["note"]} if sub else None,
             "edit": None,   # changes are proposed from the Progress page, under its own key
         })
@@ -201,7 +202,7 @@ def _areas(model: Engagement, primary: bool = True) -> list[dict]:
             state = requirement_state(model, r["id"])
             test = (model.controls.get(r["id"]) or {}).get("test") or {}
             reqs.append({"id": r["id"], "key": edit_key(model, r["id"]), "edit": _edit(model, r["id"], kinds),
-                         "title": r.get("title", ""), "kind": r.get("kind", ""),
+                         "title": r.get("title", ""), "source": model.source_note(r["id"]), "kind": r.get("kind", ""),
                          "kind_label": model.kind(model.effective_kind(r))["label"], "state": state,
                          "plain": STATE_WORDS.get(state, state),
                          "legs": {k: LEG_STATUS.get(leg_effective(model, test.get(k) or {}), "not started") for k in LEGS}})

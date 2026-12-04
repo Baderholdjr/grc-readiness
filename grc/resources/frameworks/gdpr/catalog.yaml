@@ -21,6 +21,11 @@ framework:
   short_name: GDPR
   management_system: Privacy program for personal data
   source: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  cite:   # the grey note beside our summary (grc/sources.py)
+    wording: summary
+    document: "GDPR (Regulation (EU) 2016/679)"
+    refs:
+      - {match: '^Art(\d+)(.*)$', as: 'Article {1}{2}'}
 
 kinds:
   obligation:  {label: "Obligation", short: "Obligation", mandatory: true}
