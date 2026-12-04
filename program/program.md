@@ -42,7 +42,7 @@ As of 2026-12-04. Validation: 0 error(s), 0 warning(s).
 
 | Measure | Value |
 |---|---|
-| Open findings | 0 |
+| Open findings | 1 |
 | Open findings older than 90 days | 0 |
 | Average days to close a finding | – |
 | Open gaps | 12 |

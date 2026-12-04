@@ -30,7 +30,7 @@
     "responses": 0
   },
   "certification_pct": null,
-  "open_findings": 0,
+  "open_findings": 1,
   "findings_over_90d": 0,
   "avg_days_to_close_finding": null,
   "open_gaps": 12

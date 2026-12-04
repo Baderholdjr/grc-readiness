@@ -13,10 +13,11 @@
 | [Gap register](gap-register.md) | Open and closed gaps with owners and due dates ([CSV](gap-register.csv)) |
 | [Evidence index](evidence-index.md) | Requirement → evidence traceability ([CSV](evidence-index.csv)) |
 | [Excel workbook](example-client-iso42001-workbook.xlsx?raw=1) | Control matrix, SoA, gaps, evidence, findings, impact assessments, documents and review actions (and hours, in the internal reports) in one workbook, with a live summary sheet |
-| [Client view](client-view.md) | For the client's people: progress, dates and 77 open request(s) by owner ([HTML to share](client-view.html?raw=1)) |
+| [Client view](client-view.md) | For the client's people: progress, dates and 78 open request(s) by owner ([HTML to share](client-view.html?raw=1)) |
 | [Gap assessment](gap-assessment.md) | Client-facing: how far the existing setup goes, the gaps to close and the roadmap ([Word](gap-assessment.docx?raw=1)) |
 | [Policies and procedures](documents.md) | 0 of 17 library documents approved and current |
 | [Internal audit](internal-audit.md) | Audit programme, per-audit reports and workpaper results (9.2) |
+| [Corrective actions](corrective-actions.md) | Nonconformities, OFIs and corrective actions (10.2) ([CSV](corrective-actions.csv)) |
 
 ## Readiness summary
 
@@ -24,7 +25,7 @@
 - **Ready:** 0 / 65 applicable requirements
 - **Evidence-test legs verified:** 5.4%
 - **Open gaps:** 12 of 13
-
+- **Open nonconformities:** 0 major · 1 minor
 
 - **Policies and procedures:** 0 of 17 approved and current
 

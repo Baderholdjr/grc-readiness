@@ -11,6 +11,7 @@ As of 2026-12-04. What has been done, what is coming up, and what we need from y
 | Open gaps | 12 |
 | Policies and procedures approved | 0 of 17 |
 | AI systems with an approved impact assessment | 0 of 0 |
+| Open nonconformities | 0 major · 1 minor |
 
 ## Coming up
 
@@ -23,7 +24,13 @@ As of 2026-12-04. What has been done, what is coming up, and what we need from y
 
 ## What we need from you
 
-77 open item(s) across 6 owner(s), 6 overdue.
+78 open item(s) across 7 owner(s), 6 overdue.
+
+### Baderholdjr — 1 item(s)
+
+- **Minor nonconformity NC-001** 8.1 — due 2027-03-31
+  - Changes to the engine repository (Baderholdjr/grc-readiness, main) were not independently reviewed in October 2026: none of the 31 sampled changes was approved by a person other than its author, two were pushed directly when the repository was created, three merged before their checks finished, and 19 had no ticket reference. See program/itgc/ITGC-CHG-2026-10.
+  - Agree the root cause and a corrective action with a due date.
 
 ### Head of Platform — 21 item(s)
 
