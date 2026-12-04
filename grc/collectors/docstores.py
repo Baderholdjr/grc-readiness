@@ -1,7 +1,8 @@
 """Document stores: the client's controlled documents exist where they say, and are kept current.
 
 SharePoint (Microsoft Graph, app-only):
-  MS_TENANT_ID, MS_CLIENT_ID (repository variables), MS_CLIENT_SECRET (secret).
+  MS_TENANT_ID, MS_CLIENT_ID (repository variables), MS_CLIENT_SECRET (secret); or, with no secret, the Azure
+  OIDC sign-in the cloud checks use (azure/login), whose app then holds the Graph permission.
   The app registration needs the read-only application permission Sites.Read.All (or Sites.Selected).
 Google Drive:
   Enable the Google Drive API in the workload-identity project. Uses the GCP sign-in already used for cloud checks (google-github-actions/auth); the service
@@ -44,6 +45,18 @@ def evaluate(store: str, files: list[dict], names: list[str] | None, max_age_day
 
 # ------------------------------------------------------------------ Microsoft Graph
 def _graph_token() -> str:
+    """App-only Graph token: the client secret if one is set, else the Azure OIDC sign-in (azure/login)."""
+    import os
+    from .. import sandbox
+    if not sandbox.active() and not os.environ.get("MS_CLIENT_SECRET", "").strip():
+        from .cloud import _cli
+        try:
+            tok = (_cli(["az", "account", "get-access-token", "--resource-type", "ms-graph", "-o", "json"]) or {})
+        except MissingCredentials as exc:
+            raise MissingCredentials(f"MS_CLIENT_SECRET is not set and {exc}") from exc
+        if not tok.get("accessToken"):
+            raise MissingCredentials("the Azure sign-in returned no Microsoft Graph token")
+        return tok["accessToken"]
     tenant = setting("MS_TENANT_ID")
     resp = http.request("POST", f"https://login.microsoftonline.com/{urllib.parse.quote(tenant)}/oauth2/v2.0/token",
                         form={"client_id": setting("MS_CLIENT_ID"), "client_secret": env("MS_CLIENT_SECRET"),
@@ -107,7 +120,7 @@ def sharepoint_documents(site: str, folder: str = "", library: str = "Documents"
 
 
 # ------------------------------------------------------------------ Google Drive
-def _google_token() -> str:
+def _google_token(scopes: list[str] | None = None) -> str:
     from .. import sandbox
     if sandbox.active():
         return "sandbox"
@@ -117,7 +130,7 @@ def _google_token() -> str:
     except ImportError as exc:
         raise MissingCredentials(f"google-auth[requests] is not installed ({exc.name})") from exc
     try:
-        creds, _ = google.auth.default(scopes=["https://www.googleapis.com/auth/drive.readonly"])
+        creds, _ = google.auth.default(scopes=scopes or ["https://www.googleapis.com/auth/drive.readonly"])
         creds.refresh(google.auth.transport.requests.Request())
     except Exception as exc:  # DefaultCredentialsError, RefreshError
         raise MissingCredentials(f"no Google credentials ({type(exc).__name__})") from exc

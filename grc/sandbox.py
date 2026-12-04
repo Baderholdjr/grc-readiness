@@ -10,7 +10,8 @@ Then, instead of calling the real services:
   Drata      -> sandbox/drata.yaml      (route -> canned API response)
   AWS        -> sandbox/aws.yaml        (fake boto3 clients)
   Azure/GCP  -> sandbox/cli.yaml        (argv prefix -> canned CLI JSON)
-  Jira, Microsoft Graph (SharePoint), Google Drive, MLflow -> sandbox/http.yaml (URL path -> response)
+  Jira, Microsoft Graph (SharePoint, Entra ID), Google Drive, Google Workspace, Okta, MLflow
+             -> sandbox/http.yaml (URL path -> response)
   SageMaker  -> sandbox/aws.yaml (sagemaker.groups)
   Anthropic  -> sandbox/ai_draft.json   (canned structured draft)
                sandbox/ai_docs.json    (canned document fills, keyed by document id)
@@ -88,8 +89,8 @@ def _simulated_hosts() -> set[str]:
     GitHub Enterprise - is called for real, as before."""
     import os
     from .collectors.base import SANDBOX_SETTINGS
-    hosts = {"graph.microsoft.com", "www.googleapis.com"}
-    for name in ("JIRA_BASE_URL", "MLFLOW_TRACKING_URI"):
+    hosts = {"graph.microsoft.com", "www.googleapis.com", "admin.googleapis.com"}
+    for name in ("JIRA_BASE_URL", "MLFLOW_TRACKING_URI", "OKTA_BASE_URL"):
         for url in (os.environ.get(name, ""), SANDBOX_SETTINGS.get(name, "")):
             if url:
                 hosts.add(urllib.parse.urlparse(url).netloc)

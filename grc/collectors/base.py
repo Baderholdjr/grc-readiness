@@ -51,11 +51,12 @@ def collector(name: str):
 
 
 SANDBOXED_SECRETS = {"DRATA_API_KEY", "ANTHROPIC_API_KEY", "JIRA_API_TOKEN", "MS_CLIENT_SECRET",
-                     "MLFLOW_TRACKING_TOKEN"}
+                     "MLFLOW_TRACKING_TOKEN", "OKTA_API_TOKEN"}
 # Non-secret settings (repository variables). In sandbox mode they get harmless defaults.
 SANDBOX_SETTINGS = {"JIRA_BASE_URL": "https://sandbox.atlassian.net", "JIRA_EMAIL": "sandbox@example.com",
                     "MS_TENANT_ID": "sandbox-tenant", "MS_CLIENT_ID": "sandbox-client",
-                    "MLFLOW_TRACKING_URI": "https://mlflow.sandbox.example"}
+                    "MLFLOW_TRACKING_URI": "https://mlflow.sandbox.example",
+                    "OKTA_BASE_URL": "https://sandbox.okta.com"}
 
 
 def env(name: str) -> str:
