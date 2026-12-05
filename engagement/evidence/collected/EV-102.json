@@ -8,21 +8,28 @@
     "base": "main",
     "days": 90
   },
-  "collected_at": "2026-12-03T16:04:38+00:00",
+  "collected_at": "2026-12-05T21:29:20+00:00",
   "result": "fail",
-  "summary": "Baderholdjr/grc-readiness: 0/72 merged PRs independently approved (90d)",
+  "summary": "Baderholdjr/grc-readiness: 2/81 merged PRs independently approved (90d)",
   "findings": [
-    "72 of 72 merged PRs had no independent approval: #89, #88, #87, #86, #85, #84, #83, #82, #81, #80, #79, #78, #77, #76, #75, #73, #74, #72, #55, #54"
+    "79 of 81 merged PRs had no independent approval: #100, #99, #98, #97, #96, #95, #90, #89, #88, #87, #86, #85, #84, #83, #82, #81, #80, #79, #78, #77"
   ],
   "details": {
     "repo": "Baderholdjr/grc-readiness",
     "base": "main",
     "window_days": 90,
     "label": null,
-    "population": 72,
-    "independently_approved": 0,
-    "approval_rate": 0.0,
+    "population": 81,
+    "independently_approved": 2,
+    "approval_rate": 0.025,
     "unapproved_prs": [
+      100,
+      99,
+      98,
+      97,
+      96,
+      95,
+      90,
       89,
       88,
       87,
@@ -65,16 +72,72 @@
       49,
       48,
       47,
-      46,
-      45,
-      44,
-      43,
-      41,
-      42,
-      40,
-      39
+      46
     ],
     "items": [
+      {
+        "id": "#100",
+        "title": "Conclude ITGC-CHG-2026-10: not effective, raised as NC-001",
+        "author": "Baderholdjr",
+        "merged_at": "2026-12-04T21:49:15Z",
+        "independently_approved": false
+      },
+      {
+        "id": "#99",
+        "title": "Grey source notes: whose words, and where the official text is (0.35.0)",
+        "author": "Baderholdjr",
+        "merged_at": "2026-12-04T20:49:00Z",
+        "independently_approved": false
+      },
+      {
+        "id": "#98",
+        "title": "Global CBPR and PRP intake answer sheets (0.34.0)",
+        "author": "Baderholdjr",
+        "merged_at": "2026-12-04T04:16:10Z",
+        "independently_approved": false
+      },
+      {
+        "id": "#97",
+        "title": "Identity-provider collectors: MFA and unused accounts (0.33.0)",
+        "author": "Baderholdjr",
+        "merged_at": "2026-12-04T03:03:23Z",
+        "independently_approved": false
+      },
+      {
+        "id": "#91",
+        "title": "Evidence refresh (automated)",
+        "author": "github-actions[bot]",
+        "merged_at": "2026-12-04T01:43:46Z",
+        "independently_approved": true
+      },
+      {
+        "id": "#94",
+        "title": "Bump aws-actions/configure-aws-credentials from 6.3.0 to 6.3.1",
+        "author": "dependabot[bot]",
+        "merged_at": "2026-12-04T00:24:26Z",
+        "independently_approved": true
+      },
+      {
+        "id": "#96",
+        "title": "Update CodeQL to 4.39.5 in one step, and group its future updates",
+        "author": "Baderholdjr",
+        "merged_at": "2026-12-04T00:14:57Z",
+        "independently_approved": false
+      },
+      {
+        "id": "#95",
+        "title": "Judge the engine's sample record as of a fixed day",
+        "author": "Baderholdjr",
+        "merged_at": "2026-12-03T21:53:19Z",
+        "independently_approved": false
+      },
+      {
+        "id": "#90",
+        "title": "Collectors can use ${AWS_REGION} (0.32.3)",
+        "author": "Baderholdjr",
+        "merged_at": "2026-12-03T21:10:35Z",
+        "independently_approved": false
+      },
       {
         "id": "#89",
         "title": "Bot PRs approve their own held checks (0.32.2)",
@@ -582,5 +645,5 @@
     ],
     "truncated": false
   },
-  "sha256": "f75848ed461b8803786b518d42969c6b2453285a60cbcb4798d044b4b6a782c8"
+  "sha256": "9aa581fc60265dfa36bc2510c9180e8b96d9e085adea4cf99bcbebce3bf863bb"
 }
