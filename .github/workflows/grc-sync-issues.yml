@@ -13,6 +13,10 @@ on:
         description: "'pinned' = install the version in the caller's requirements.txt; 'local' = install from the checkout (engine repo only)"
         type: string
         default: pinned
+      as_of:
+        description: "Validate as of this day (YYYY-MM-DD) instead of today: only for a fixed demo record such as the engine's sample"
+        type: string
+        default: ""
 
 # Permissions come from the caller (the wrapper in each repository), which sets the most this may use.
 # A reusable workflow that asked for more than an older wrapper grants would fail to start, so none is asked here.
@@ -77,9 +81,12 @@ jobs:
           fi
           python -I -c "import grc; print('GRC engine', grc.__version__)"
       - name: Validate every record
+        env:
+          AS_OF: ${{ inputs.as_of }}
         run: |
+          case "$AS_OF" in ""|[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]) ;; *) echo "::error::as_of must be YYYY-MM-DD"; exit 1;; esac
           engs=$(python -I -m grc engagements) || exit 1
-          for e in $engs; do python -I -m grc --engagement "$e" validate; done
+          for e in $engs; do python -I -m grc ${AS_OF:+--today "$AS_OF"} --engagement "$e" validate; done
       - name: Sync
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
