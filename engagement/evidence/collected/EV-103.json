@@ -9,21 +9,84 @@
     "branch": "main",
     "days": 30
   },
-  "collected_at": "2026-12-03T16:04:38+00:00",
+  "collected_at": "2026-12-05T21:29:20+00:00",
   "result": "pass",
-  "summary": "Baderholdjr/grc-readiness validate.yml: 30 runs, 0 failed (30d)",
+  "summary": "Baderholdjr/grc-readiness validate.yml: 37 runs, 1 failed (30d)",
   "findings": [],
   "details": {
     "repo": "Baderholdjr/grc-readiness",
     "workflow": "validate.yml",
     "branch": "main",
     "window_days": 30,
-    "runs": 30,
-    "failures": 0,
+    "runs": 37,
+    "failures": 1,
     "latest_conclusion": "success",
-    "latest_run_url": "https://github.com/Baderholdjr/grc-readiness/actions/runs/46483485570",
-    "latest_head_sha": "c8846644373b2fab730f1ff881659dcd0af6a4aa",
+    "latest_run_url": "https://github.com/Baderholdjr/grc-readiness/actions/runs/47432298806",
+    "latest_head_sha": "fcc297e45e988693642b00497385a39dda75a2ba",
     "items": [
+      {
+        "id": "run-47432298806",
+        "conclusion": "success",
+        "created_at": "2026-12-04T21:49:19Z",
+        "head_sha": "fcc297e45e988693642b00497385a39dda75a2ba",
+        "url": "https://github.com/Baderholdjr/grc-readiness/actions/runs/47432298806"
+      },
+      {
+        "id": "run-47422414147",
+        "conclusion": "success",
+        "created_at": "2026-12-04T20:49:03Z",
+        "head_sha": "0d36b6f4bb05cee88a54aef41a379224c1730f8f",
+        "url": "https://github.com/Baderholdjr/grc-readiness/actions/runs/47422414147"
+      },
+      {
+        "id": "run-47265312285",
+        "conclusion": "success",
+        "created_at": "2026-12-04T04:16:13Z",
+        "head_sha": "adea13158dfd56c665299c492808df6cb268212a",
+        "url": "https://github.com/Baderholdjr/grc-readiness/actions/runs/47265312285"
+      },
+      {
+        "id": "run-47256269348",
+        "conclusion": "success",
+        "created_at": "2026-12-04T03:03:27Z",
+        "head_sha": "b16eb847fce23e1eefe4b3db4781b3bd4b6ae101",
+        "url": "https://github.com/Baderholdjr/grc-readiness/actions/runs/47256269348"
+      },
+      {
+        "id": "run-47245928102",
+        "conclusion": "success",
+        "created_at": "2026-12-04T01:43:49Z",
+        "head_sha": "2a0499a1075845a8909be0a2c321591e7a56e389",
+        "url": "https://github.com/Baderholdjr/grc-readiness/actions/runs/47245928102"
+      },
+      {
+        "id": "run-47235986888",
+        "conclusion": "success",
+        "created_at": "2026-12-04T00:24:29Z",
+        "head_sha": "4f6758c58d80cee8fd79a63bd54d2dac043ab051",
+        "url": "https://github.com/Baderholdjr/grc-readiness/actions/runs/47235986888"
+      },
+      {
+        "id": "run-47234638153",
+        "conclusion": "success",
+        "created_at": "2026-12-04T00:15:01Z",
+        "head_sha": "b2707f435569dfe4b6050c6f8f289fa548c70c07",
+        "url": "https://github.com/Baderholdjr/grc-readiness/actions/runs/47234638153"
+      },
+      {
+        "id": "run-47211476979",
+        "conclusion": "success",
+        "created_at": "2026-12-03T21:53:22Z",
+        "head_sha": "d37f08abb729febb6eb54e64af5fc71b4b85e20f",
+        "url": "https://github.com/Baderholdjr/grc-readiness/actions/runs/47211476979"
+      },
+      {
+        "id": "run-47203818291",
+        "conclusion": "failure",
+        "created_at": "2026-12-03T21:10:39Z",
+        "head_sha": "c89880feb8471ea833eaf16626bcb69b7b090378",
+        "url": "https://github.com/Baderholdjr/grc-readiness/actions/runs/47203818291"
+      },
       {
         "id": "run-46483485570",
         "conclusion": "success",
@@ -219,23 +282,9 @@
         "created_at": "2026-11-06T18:23:49Z",
         "head_sha": "99dae2f8d3a5686362d613a798112cf6fd9f2b6a",
         "url": "https://github.com/Baderholdjr/grc-readiness/actions/runs/42270318621"
-      },
-      {
-        "id": "run-41937774098",
-        "conclusion": "success",
-        "created_at": "2026-11-04T23:58:05Z",
-        "head_sha": "fde32dad3c54a59142379da1e8d0388c28002e96",
-        "url": "https://github.com/Baderholdjr/grc-readiness/actions/runs/41937774098"
-      },
-      {
-        "id": "run-41900762613",
-        "conclusion": "success",
-        "created_at": "2026-11-04T19:50:06Z",
-        "head_sha": "6c9c6bc0a1dd88eab53314e68ab759c6822de906",
-        "url": "https://github.com/Baderholdjr/grc-readiness/actions/runs/41900762613"
       }
     ],
     "truncated": false
   },
-  "sha256": "9ae19172a3b610981b44ed57561d99c23cf8ccb758259f209b4ffee199456e87"
+  "sha256": "3482add561f45f960f6c4d48f417e199c5f6f6884da4f03a547fc999a9d4d2cf"
 }
