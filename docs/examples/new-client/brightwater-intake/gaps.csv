@@ -1,0 +1,4 @@
+area,finding,requirements,owner,due,severity,phase
+Access,Lab case-tracking system has no multi-factor sign-in,A.5.17,IT Coordinator,2027-02-15,high,implement
+Backups,Restores have never been tested,A.8.13,IT Coordinator,2027-01-31,medium,implement
+Incidents,No written incident response plan,A.5.24,Operations Manager,2027-01-15,high,governance
