@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-05",
+  "as_of": "2026-12-06",
   "framework": "ISO 42001",
   "requirements_total": 65,
   "requirements_applicable": 65,
@@ -65,7 +65,7 @@
   "hours_forecast": null,
   "findings": {
     "error": 1,
-    "warning": 21,
+    "warning": 22,
     "info": 16
   }
 }

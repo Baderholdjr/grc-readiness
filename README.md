@@ -3,7 +3,7 @@
 
 <!-- Published automatically from the main branch. Do not edit this branch. -->
 
-**As of 2026-12-05.** Rebuilt automatically after every change to `main` and once a day. Use the branch history to see any earlier day; for a frozen copy to share with an auditor, publish a Release.
+**As of 2026-12-06.** Rebuilt automatically after every change to `main` and once a day. Use the branch history to see any earlier day; for a frozen copy to share with an auditor, publish a Release.
 
 | Report | What it shows |
 |---|---|
@@ -39,7 +39,7 @@
 | Evidence exists | 5 | 3 | 0 | 57 |
 | Tested | 0 | 1 | 0 | 64 |
 
-**Validation:** 1 errors · 21 warnings · 16 unverified claims
+**Validation:** 1 errors · 22 warnings · 16 unverified claims
 
 <details><summary>Errors (1)</summary>
 
@@ -47,9 +47,10 @@
 
 </details>
 
-<details><summary>Warnings (21)</summary>
+<details><summary>Warnings (22)</summary>
 
 - `W101` A.4.2.implemented: EV-002 expires 2027-01-03. — `engagement/controls/A.4.2.yaml`
+- `W101` A.4.2.implemented: EV-003 expires 2027-01-05. — `engagement/controls/A.4.2.yaml`
 - `W101` A.6.2.4.implemented: EV-009 expires 2027-01-03. — `engagement/controls/A.6.2.4.yaml`
 - `W101` A.6.2.4.implemented: EV-010 expires 2026-12-27. — `engagement/controls/A.6.2.4.yaml`
 - `W101` A.6.2.4.evidenced: EV-010 expires 2026-12-27. — `engagement/controls/A.6.2.4.yaml`
