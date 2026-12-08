@@ -21,9 +21,28 @@ on:
 # A reusable workflow that asked for more than an older wrapper grants would fail to start, so none is asked here.
 
 jobs:
+  # A repository with no record yet (the client template, or a new client before *New engagement*) has nothing to
+  # ingest into: say so and pass, rather than fail a pull request that only touches intake/README.md.
+  record:
+    runs-on: ubuntu-latest
+    outputs:
+      found: ${{ steps.check.outputs.found }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: check
+        run: |
+          if compgen -G "engagement/engagement.yaml" >/dev/null || compgen -G "engagement-*/engagement.yaml" >/dev/null; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "found=false" >> "$GITHUB_OUTPUT"
+            echo "No engagement record in this repository yet, so there is nothing to ingest into. Start one with **Actions → New engagement**, then add the client's documents." >> "$GITHUB_STEP_SUMMARY"
+          fi
   ingest:
-    # Only same-repo branches (forks can't receive pushes or secrets).
-    if: github.event.pull_request.head.repo.full_name == github.repository
+    needs: record
+    # Only same-repo branches (forks can't receive pushes or secrets), and only once there is a record.
+    if: needs.record.outputs.found == 'true' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
