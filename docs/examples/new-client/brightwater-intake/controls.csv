@@ -1,0 +1,9 @@
+requirement,leg,status,owner,note
+A.5.1,documented,yes,Practice Director,Information security policy written in 2025; reviewed once
+A.5.15,implemented,yes,IT Coordinator,Staff accounts in Microsoft 365; lab software has its own logins
+A.5.17,implemented,partial,IT Coordinator,Microsoft 365 requires MFA; the lab case-tracking system does not
+A.8.13,implemented,yes,IT Coordinator,Nightly backup of the file server to a cloud provider
+A.8.13,tested,no,IT Coordinator,We have never tried a full restore
+A.8.7,implemented,yes,IT Coordinator,Antivirus on every workstation
+A.6.3,implemented,partial,Operations Manager,New staff watch a security video; no yearly refresher
+A.5.24,documented,no,Operations Manager,No written incident plan; we would call our IT provider

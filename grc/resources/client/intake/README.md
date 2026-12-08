@@ -12,8 +12,9 @@ Drop client documents here, in a pull request, to draft the engagement record au
 2. Sends every other document (Word, PDF, Excel, Markdown, text) to Claude to draft:
    client profile, AI usage, what's in place, AI inventory, gaps, evidence pointers, and
    client *claims* against the four-part evidence test. Every item cites its source.
-   This only happens if `ingest: {ai_drafting: true}` is set in `engagement/engagement.yaml`
-   and the `ANTHROPIC_API_KEY` secret exists.
+   This only happens if `ingest: {ai_drafting: true}` is set in `engagement/engagement.yaml`, and the engine can
+   sign in to the Anthropic API: either through workload identity (`ingest.anthropic_identity`, no stored key) or
+   with an `ANTHROPIC_API_KEY` secret.
 3. Commits the drafted YAML to your PR and comments a report: what was added, open questions,
    anything dropped.
 
