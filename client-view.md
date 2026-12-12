@@ -1,6 +1,6 @@
 # (Example Client) — readiness for ISO 42001
 
-As of 2026-12-11. What has been done, what is coming up, and what we need from you.
+As of 2026-12-12. What has been done, what is coming up, and what we need from you.
 
 ## Where things stand
 
@@ -24,7 +24,7 @@ As of 2026-12-11. What has been done, what is coming up, and what we need from y
 
 ## What we need from you
 
-78 open item(s) across 7 owner(s), 6 overdue.
+78 open item(s) across 7 owner(s), 7 overdue.
 
 ### Baderholdjr — 1 item(s)
 
@@ -150,7 +150,7 @@ As of 2026-12-11. What has been done, what is coming up, and what we need from y
 
 - **Gap GAP-07** Regulatory mapping — due 2026-11-30 **(overdue)**
   - Formal per-market AI regulatory/contractual mapping has not yet been performed.
-- **Gap GAP-12** Concern reporting — due 2026-12-11
+- **Gap GAP-12** Concern reporting — due 2026-12-11 **(overdue)**
   - No internal or external channel for reporting AI concerns or adverse impacts.
 - **Requirement 4.1** Understanding the organization and its context
   - Documented: an approved AIMS Scope and Context (DOC-SCOPE) — we will draft it with you.
