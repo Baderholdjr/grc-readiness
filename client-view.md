@@ -1,6 +1,6 @@
 # (Example Client) — readiness for ISO 42001
 
-As of 2026-12-15. What has been done, what is coming up, and what we need from you.
+As of 2026-12-16. What has been done, what is coming up, and what we need from you.
 
 ## Where things stand
 
