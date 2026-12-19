@@ -1,6 +1,6 @@
 # (Example Client) — readiness for ISO 42001
 
-As of 2026-12-18. What has been done, what is coming up, and what we need from you.
+As of 2026-12-19. What has been done, what is coming up, and what we need from you.
 
 ## Where things stand
 
@@ -24,7 +24,7 @@ As of 2026-12-18. What has been done, what is coming up, and what we need from y
 
 ## What we need from you
 
-78 open item(s) across 7 owner(s), 7 overdue.
+78 open item(s) across 7 owner(s), 10 overdue.
 
 ### Baderholdjr — 1 item(s)
 
@@ -111,7 +111,7 @@ As of 2026-12-18. What has been done, what is coming up, and what we need from y
 
 ### Head of Responsible AI — 9 item(s)
 
-- **Gap GAP-02** Impact assessment — due 2026-12-18
+- **Gap GAP-02** Impact assessment — due 2026-12-18 **(overdue)**
   - No AI impact assessments have been completed; methodology/template must be established and used.
 - **Requirement 6.1.4** AI system impact assessment
   - Documented: an approved AI System Impact Assessment Procedure (DOC-IMPACT) — we will draft it with you.
@@ -183,7 +183,7 @@ As of 2026-12-18. What has been done, what is coming up, and what we need from y
 
 ### People Operations — 4 item(s)
 
-- **Gap GAP-03** Training &amp; competence — due 2026-12-18
+- **Gap GAP-03** Training &amp; competence — due 2026-12-18 **(overdue)**
   - AI-specific training is planned but not yet operating.
 - **Requirement 7.2** Competence
   - Documented: an approved Resources, Competence, Awareness and Communication (DOC-PEOPLE) — we will draft it with you.
@@ -204,7 +204,7 @@ As of 2026-12-18. What has been done, what is coming up, and what we need from y
   - No SoA exists; Annex A applicability and justifications must be decided and approved.
 - **Gap GAP-04** Data governance — due 2026-11-25 **(overdue)**
   - Existing classification taxonomy does not yet cover AI artifacts such as corpora, datasets, checkpoints, and delivered models.
-- **Gap GAP-05** AI suppliers — due 2026-12-18
+- **Gap GAP-05** AI suppliers — due 2026-12-18 **(overdue)**
   - AI-specific suppliers have not yet been run through the existing vendor program; supplier contract/DPA requirements are incomplete.
 - **Gap GAP-08** Internal audit — due 2027-01-22
   - No standalone AI/AIMS internal audit program or completed AI-scoped internal audit exists.
