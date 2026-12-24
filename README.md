@@ -3,7 +3,7 @@
 
 <!-- Published automatically from the main branch. Do not edit this branch. -->
 
-**As of 2026-12-23.** Rebuilt automatically after every change to `main` and once a day. Use the branch history to see any earlier day; for a frozen copy to share with an auditor, publish a Release.
+**As of 2026-12-24.** Rebuilt automatically after every change to `main` and once a day. Use the branch history to see any earlier day; for a frozen copy to share with an auditor, publish a Release.
 
 | Report | What it shows |
 |---|---|
@@ -39,7 +39,7 @@
 | Evidence exists | 5 | 3 | 0 | 57 |
 | Tested | 0 | 1 | 0 | 64 |
 
-**Validation:** 1 errors · 26 warnings · 16 unverified claims
+**Validation:** 1 errors · 27 warnings · 16 unverified claims
 
 <details><summary>Errors (1)</summary>
 
@@ -47,7 +47,7 @@
 
 </details>
 
-<details><summary>Warnings (26)</summary>
+<details><summary>Warnings (27)</summary>
 
 - `W101` A.4.2.implemented: EV-002 expires 2027-01-03. — `engagement/controls/A.4.2.yaml`
 - `W101` A.4.2.implemented: EV-003 expires 2027-01-05. — `engagement/controls/A.4.2.yaml`
@@ -75,6 +75,7 @@
 - `W108` EV-101 (Engagement repo: main branch protection) collector check is failing: Baderholdjr/grc-readiness@main: 0 approval(s), checks=['Code scan (bandit)', 'Dependency locks are current', 'Dependency vulnerabilities (pip-audit)', 'Workflow scan (zizmor)', 'validate'] | requires 0 approval(s); expected — `engagement/evidence/collected.yaml`
 - `W108` EV-102 (Engagement repo: independent review of merged changes (90 days)) collector check is failing: Baderholdjr/grc-readiness: 0/72 merged PRs independently approved (90d) | 72 of 72 merged PRs had no independent approval: #89, #88, #87, #86, #85, #84, #83, #82, #81, #80, #79, #78, #77, #76, #75, # — `engagement/evidence/collected.yaml`
 - `W140` 17 of 17 library documents not started: DOC-SCOPE, DOC-AI-POLICY, DOC-ROLES, DOC-RISK, DOC-IMPACT, DOC-OBJECTIVES, DOC-PEOPLE, DOC-DOCINFO, DOC-RESOURCES, DOC-LIFECYCLE, DOC-DATA, DOC-COMMS, DOC-USE, DOC-THIRDPARTY, DOC-AUDIT, DOC-REVIEW, DOC-IMPROVE (`grc docs new all`). — `engagement/documents`
+- `W151` No management review has been held, and the Stage 1 audit date is 2027-02-22. — `engagement/reviews`
 
 </details>
 
