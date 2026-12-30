@@ -3,7 +3,7 @@
 
 <!-- Published automatically from the main branch. Do not edit this branch. -->
 
-**As of 2026-12-29.** Rebuilt automatically after every change to `main` and once a day. Use the branch history to see any earlier day; for a frozen copy to share with an auditor, publish a Release.
+**As of 2026-12-30.** Rebuilt automatically after every change to `main` and once a day. Use the branch history to see any earlier day; for a frozen copy to share with an auditor, publish a Release.
 
 | Report | What it shows |
 |---|---|
@@ -39,7 +39,7 @@
 | Evidence exists | 5 | 3 | 0 | 57 |
 | Tested | 0 | 1 | 0 | 64 |
 
-**Validation:** 1 errors · 29 warnings · 16 unverified claims
+**Validation:** 1 errors · 32 warnings · 16 unverified claims
 
 <details><summary>Errors (1)</summary>
 
@@ -47,7 +47,7 @@
 
 </details>
 
-<details><summary>Warnings (29)</summary>
+<details><summary>Warnings (32)</summary>
 
 - `W101` 6.1.2.implemented: EV-004 expires 2027-01-28. — `engagement/controls/6.1.2.yaml`
 - `W101` 6.1.2.evidenced: EV-004 expires 2027-01-28. — `engagement/controls/6.1.2.yaml`
@@ -56,8 +56,11 @@
 - `W101` A.4.2.implemented: EV-002 expires 2027-01-03. — `engagement/controls/A.4.2.yaml`
 - `W101` A.4.2.implemented: EV-003 expires 2027-01-05. — `engagement/controls/A.4.2.yaml`
 - `W101` A.6.2.4.implemented: EV-009 expires 2027-01-03. — `engagement/controls/A.6.2.4.yaml`
+- `W101` A.6.2.4.evidenced: EV-011 expires 2027-01-29. — `engagement/controls/A.6.2.4.yaml`
 - `W102` A.6.2.4 operates in practice but is not codified in an approved document. — `engagement/controls/A.6.2.4.yaml`
 - `W101` A.6.2.5.implemented: EV-009 expires 2027-01-03. — `engagement/controls/A.6.2.5.yaml`
+- `W101` A.6.2.5.implemented: EV-011 expires 2027-01-29. — `engagement/controls/A.6.2.5.yaml`
+- `W101` A.6.2.5.evidenced: EV-011 expires 2027-01-29. — `engagement/controls/A.6.2.5.yaml`
 - `W102` A.6.2.5 operates in practice but is not codified in an approved document. — `engagement/controls/A.6.2.5.yaml`
 - `W101` A.6.2.8.implemented: EV-019 expires 2027-01-02. — `engagement/controls/A.6.2.8.yaml`
 - `W102` A.6.2.8 operates in practice but is not codified in an approved document. — `engagement/controls/A.6.2.8.yaml`
