@@ -1,6 +1,6 @@
 # Compliance program scorecard
 
-As of 2026-12-31. Validation: 0 error(s), 0 warning(s).
+As of 2027-01-01. Validation: 0 error(s), 0 warning(s).
 
 ## Controls
 
@@ -29,7 +29,7 @@ As of 2026-12-31. Validation: 0 error(s), 0 warning(s).
 | Completed on time (last 90 days) | – |
 | Overdue now | 0 |
 
-## Owner certification (2026-Q3)
+## Owner certification (2026-Q4)
 
 | Measure | Value |
 |---|---|
